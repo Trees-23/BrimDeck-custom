@@ -62,7 +62,7 @@
 
 ## 仓库状态
 
-两个仓库均已创建 `feature/relay-environments` 分支，原官方 `origin` 改名为 `upstream`，并将其 push URL 设置为 `DISABLED-OFFICIAL-PUSH`。官方更新仍可正常拉取，当前没有配置个人推送远程，没有提交或推送代码。
+原型阶段已创建 `feature/relay-environments` 分支，并将官方仓库改为只读推送保护的 `upstream`。后续已创建个人私有 `origin` 并提交二开代码，最新仓库与分支状态见[仓库交付记录](relay-repositories.md)。
 
 ## 距日常版本还差什么
 
