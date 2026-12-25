@@ -28,6 +28,6 @@ Windows GitHub CLI 已登录用户 `Trees-23`（KenDeMu_ovo），通过用户现
 
 ## C++ 构建环境
 
-用户需要手动完成 Microsoft C++ 构建工具安装，原因是自动静默安装被执行策略拒绝（仅返回 `blocked by policy`，细因未知）。安装器位于 `D:\Code\Worker\.brimdeck-tools\vs_BuildTools.exe`，签名已验证为 Microsoft。
+用户已手动完成 Microsoft C++ 构建工具安装。此前自动静默安装被执行策略拒绝（仅返回 `blocked by policy`，细因未知），现已解除环境阻塞。安装器位于 `D:\Code\Worker\.brimdeck-tools\vs_BuildTools.exe`，签名已验证为 Microsoft。
 
-安装时选择“使用 C++ 的桌面开发”、MSVC v143 x64/x86、Windows SDK。完整说明保存在 CC Switch 的 `docs/windows-build-setup-local.md`。Rust 使用项目固定的 1.95 MSVC 工具链；安装完成后的编译、错误处理和产物验证由开发者负责。
+已识别 MSVC 14.44.35207 和 Windows SDK 10.0.26100，使用项目固定的 Rust 1.95 MSVC 实际生成完整 Release EXE 与 MSI；未安装或启动新程序。完整说明与产物位置保存在 CC Switch 的 `docs/windows-build-setup-local.md`。

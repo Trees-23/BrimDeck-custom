@@ -5,6 +5,8 @@
 - 适用项目：BrimDeck 二开版，与 CC Switch 的本机集成。
 - 本文不包含真实 Key、登录凭证或余额快照。
 
+最新构建进展：用户已完成 C++ 工具安装，2026-12-25 使用 Rust 1.95＋MSVC v143＋Windows SDK 10.0.26100 实际构建成功完整 CC Switch Release EXE 与 MSI。此前“完整桌面版尚未构建成功”的结论已解除；本次未安装或启动新产物，环境切换功能的生产集成仍待完成。复现脚本位于 CC Switch 的 `scripts/Build-WindowsLocal.ps1`。
+
 ## 项目背景与后续接续约定
 
 用户已将两个项目的源码准备在本机，后续开发使用以下目录：
