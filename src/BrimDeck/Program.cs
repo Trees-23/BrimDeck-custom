@@ -5,6 +5,12 @@ internal static class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        // Opt-in lab mode runs without production App startup, mutex, hooks, or settings.
+        if (args is ["--relay-lab", var manifest, var worker])
+        {
+            new System.Windows.Application().Run(new RelayLabWindow(manifest, worker));
+            return;
+        }
         // The uninstaller gives back the Windows banners BrimDeck turned off (NoticeBanners) and exits: no window, no instance.
         // The installer passes its data folder, so an isolated test install never touches the real ledger.
         if (Array.IndexOf(args, "--restore-banners") is var restore && restore >= 0)

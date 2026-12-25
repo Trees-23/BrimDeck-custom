@@ -1,0 +1,33 @@
+# 二开仓库交付记录
+
+日期：2026-12-25。
+
+Windows GitHub CLI 已登录用户 `Trees-23`（KenDeMu_ovo），通过用户现有 WSL 授权完成，凭证未写入项目文件或日志。
+
+| 项目 | 个人私有仓库（origin） | 官方只读上游（upstream） |
+| --- | --- | --- |
+| BrimDeck | <https://github.com/Trees-23/BrimDeck-custom> | <https://github.com/MoFeng2223/BrimDeck> |
+| CC Switch | <https://github.com/Trees-23/cc-switch-custom> | <https://github.com/farion1231/cc-switch> |
+
+本地路径仍为 `D:\Code\Worker\BrimDeck` 与 `D:\Code\Worker\cc-switch`。
+
+## 分支约定
+
+- `main`：保留当前官方源码基线，供比较与上游合并使用；初建时不混入实验改动。
+- `feature/relay-environments`：当前二开分支，保存需求、验证结果与隔离原型，作为个人仓库初始默认分支。
+- 本地两个分支分别跟踪个人 `origin` 的同名分支。
+- 官方更新用 `git fetch upstream` 获取，先在合并分支处理差异、测试通过后再并入二开分支。不自动把官方更新部署到本机安装。
+
+## 推送和自动化
+
+- `remote.pushDefault=origin`，`push.default=simple`，避免默认推送到官方。
+- `upstream` 的 push URL 为 `DISABLED-OFFICIAL-PUSH`；不向官方创建提交或 PR。
+- GitHub Actions 在新仓库初建时关闭，避免官方发布和定时工作流在个人仓库自动执行。后续需要自己的构建流程时再启用并调整。
+- 首次备份包含源码历史、许可证、Spec、验证脚本和隔离原型。构建缓存、安装工具、实验配置、真实凭证和本机额度响应不加入提交；不推送官方全部标签或其他无关分支。
+- 完整 CC Switch 桌面版尚未构建成功。当前推送原型不是生产安装包或功能完成声明。
+
+## C++ 构建环境
+
+用户需要手动完成 Microsoft C++ 构建工具安装，原因是自动静默安装被执行策略拒绝（仅返回 `blocked by policy`，细因未知）。安装器位于 `D:\Code\Worker\.brimdeck-tools\vs_BuildTools.exe`，签名已验证为 Microsoft。
+
+安装时选择“使用 C++ 的桌面开发”、MSVC v143 x64/x86、Windows SDK。完整说明保存在 CC Switch 的 `docs/windows-build-setup-local.md`。Rust 使用项目固定的 1.95 MSVC 工具链；安装完成后的编译、错误处理和产物验证由开发者负责。
