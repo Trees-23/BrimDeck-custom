@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-27",
+  "stage": 8,
+  "status": "delivery-prepared-awaiting-installation-review-and-real-activation",
+  "source": {
+    "brimDeck": "d331966b2cb867eb3c8434393b5be579cbdd6611",
+    "ccSwitch": "27fd14a13d510e25fb499a96ef7916982018989e"
+  },
+  "validation": {
+    "environment": {
+      "passed": 72,
+      "actualWsl": true
+    },
+    "profileStartup": {
+      "withoutPreviewEnvironmentVariable": true,
+      "officialUpdaterDisabled": true,
+      "separateDataRoot": true
+    },
+    "frontend": {
+      "passed": 25,
+      "files": 3
+    },
+    "nativeBridge": {
+      "stage": 7,
+      "nativePipe": true,
+      "syntheticOnly": true,
+      "checks": [
+        "Rust pipe accepts C# local client and all four scoped targets",
+        "only synthetic provider fixture is present",
+        "native history directories are bound to the four isolated environment targets",
+        "catalog exports no synthetic credentials or provider settings",
+        "windows/claude use publishes matching pointer",
+        "windows/claude use leaves other three pointers unchanged",
+        "windows/claude stale revision refuses",
+        "windows/claude unavailable quota stays unavailable with exact reference",
+        "windows/codex use publishes matching pointer",
+        "windows/codex use leaves other three pointers unchanged",
+        "windows/codex stale revision refuses",
+        "windows/codex unavailable quota stays unavailable with exact reference",
+        "wsl/claude use publishes matching pointer",
+        "wsl/claude use leaves other three pointers unchanged",
+        "wsl/claude stale revision refuses",
+        "wsl/claude unavailable quota stays unavailable with exact reference",
+        "wsl/codex use publishes matching pointer",
+        "wsl/codex use leaves other three pointers unchanged",
+        "wsl/codex stale revision refuses",
+        "wsl/codex unavailable quota stays unavailable with exact reference",
+        "same mutation request ID replays identical result without reexecuting stale revision",
+        "same request ID with different payload refuses",
+        "unknown protocol fields refuse",
+        "native catalog alone never populates display list",
+        "native imported provider name comes directly from CC Switch",
+        "native multiple keys stay in one explicitly imported group",
+        "native selecting displayed Key leaves actual current pointer unchanged",
+        "native session uses selected key and refreshes catalog",
+        "native remove retains CC Switch provider",
+        "native display bindings survive restart"
+      ],
+      "count": 30
+    },
+    "packageContent": {
+      "personalConfigurationFiles": 0,
+      "archiveFiles": 476
+    },
+    "migration": {
+      "sourceWritten": false,
+      "liveKeysSwitched": false,
+      "sqliteOnlineBackup": true,
+      "sqliteIntegrity": true,
+      "legacyOwnership": {
+        "claude": "wsl",
+        "codex": "wsl"
+      },
+      "providerCounts": {
+        "claude": 2,
+        "claude-desktop": 1,
+        "codex": 3,
+        "gemini": 1,
+        "grokbuild": 1
+      },
+      "brimDeckMovedDataIncluded": true,
+      "backupFiles": 112,
+      "restoreRehearsalIdentical": true,
+      "providerDatabasePreserved": true,
+      "windowsCurrentNotInferredFromWsl": true,
+      "brimDeckDisplayListNotAutoPopulated": true,
+      "note": "Private source snapshots remain outside both repositories; no credentials in this report."
+    },
+    "brimDeckCore": {
+      "passed": 3216
+    },
+    "activation": {
+      "syntheticOnly": true,
+      "activation": true,
+      "rollback": true,
+      "originalDataWritten": false,
+      "customDataPreserved": true,
+      "staleSettingsRejected": true,
+      "staleProviderRejected": true
+    },
+    "selfContainedIsland": {
+      "checks": [
+        "完整自包含二开版读取独立配置和自定义 CC Switch 目录并连接",
+        "正式启动配置下原岛可以主动导入和持久显示",
+        "不设置预览变量的配置文件启动后自动连接",
+        "正式二开配置重启后保留显示引用并重新连接"
+      ]
+    },
+    "installer": {
+      "separateAppIdentity": true,
+      "install": true,
+      "payloadVerified": true,
+      "sourceCommitsMatch": true,
+      "uninstall": true,
+      "originalAppsUntouched": true,
+      "credentialsInPackage": false
+    }
+  },
+  "artifacts": {
+    "runtimeIncluded": true,
+    "root": ".artifacts/delivery-stage8",
+    "ccSwitchExe": {
+      "bytes": 63849472,
+      "sha256": "ca6c5b22a3a1b76721f72de63c3cd908e7cf9e55e360385df685d6dabe0233f6"
+    },
+    "packages": [
+      {
+        "name": "TreesRelay-2026.12.27-Setup.exe",
+        "bytes": 115522242,
+        "sha256": "725713ede64c669cd99770cb5aba5ff03c616d8f9229df5f01d2c24bc5f6a2ef"
+      },
+      {
+        "name": "TreesRelay-2026.12.27-Portable-x64.zip",
+        "bytes": 157761322,
+        "sha256": "8ab9329892f8cef87dcb4019c96b3bfb2292eb30ca6c7c683652010d9a2865a2"
+      }
+    ]
+  },
+  "pending": [
+    "Review concrete package/data/rollback scope",
+    "Activate private real configuration copies after exiting the originals",
+    "User-owned real official login/network acceptance"
+  ],
+  "boundaries": {
+    "realDataActivated": false,
+    "officialRepositoriesPushed": false,
+    "automaticOfficialUpdates": false,
+    "realKeysSwitched": false,
+    "dailyInstallationReplaced": false,
+    "rollbackDoesNotBlindlyRestoreOldOAuth": true,
+    "backupOutsideRepositories": true
+  }
+}
