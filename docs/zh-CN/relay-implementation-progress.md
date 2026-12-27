@@ -2,6 +2,8 @@
 
 本文件记录进入正式开发后的代码与验证边界；交互验收以 [Spec](relay-environment-spec.md) 与第三轮草图为准。
 
+当前导航：阶段 1–6 已完成；用户本次授权整理/压缩接续信息后连续推进第 7 阶段。当前状态只读 [接续摘要](relay-handoff.md) 与 [第七阶段计划](relay-stage7-plan.md)。以下按时间保留历史，“尚未实现”等过去描述不覆盖后文最终完成结论。第 7 阶段开始前基线为 CC Switch `d49b21df6` / BrimDeck `ed699c6d`，日常安装未替换。
+
 ## 第一批：CC Switch 显式环境基础
 
 源码位于 `D:\Code\Worker\cc-switch` 的 `feature/relay-environments`。本批提交：`c220ad52c`（显式环境基础；不是完整双环境客户端）。
