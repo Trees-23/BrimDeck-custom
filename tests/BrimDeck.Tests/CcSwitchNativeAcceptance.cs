@@ -11,6 +11,15 @@ internal static class CcSwitchNativeAcceptance
         if (!Path.GetFileName(root).StartsWith("native-acceptance-", StringComparison.Ordinal) ||
             File.ReadAllText(Path.Combine(root, ".acceptance-owned")) != "cc-switch-native-acceptance-v1") throw new InvalidOperationException("isolated fixture required");
         string discovery = Path.Combine(root, ".cc-switch", "brimdeck-bridge.json");
+        string profilePath = Path.Combine(root, "app", "relay-profile.json");
+        if (File.Exists(profilePath))
+        {
+            using var profile = JsonDocument.Parse(File.ReadAllText(profilePath));
+            string directory = Path.GetFullPath(profile.RootElement.GetProperty("dataDirectory").GetString()!);
+            if (!directory.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) || File.ReadAllText(Path.Combine(directory, ".relay-data-owned")) != "relay-data-v1:cc-switch")
+                throw new InvalidOperationException("Native profile must use fixture-owned custom data");
+            discovery = Path.Combine(directory, "brimdeck-bridge.json");
+        }
         var bridge = new CcSwitchBridge(discovery);
         var checks = new List<string>();
         void Check(string label, bool ok) { if (!ok) throw new InvalidOperationException("FAIL: " + label); checks.Add(label); Console.WriteLine("PASS: " + label); }

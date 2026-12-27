@@ -11,7 +11,8 @@ internal static class StartupRegistration
 {
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
 
-    public static StartupMode Mode() => StartupService.Registered() ? StartupMode.HighPriority : IsEnabled() ? StartupMode.On : StartupMode.Off;
+    private static string ValueName => RelayPreview.Custom ? "Trees.BrImDeck.Relay" : "BrimDeck";
+    public static StartupMode Mode() => !RelayPreview.Custom && StartupService.Registered() ? StartupMode.HighPriority : IsEnabled() ? StartupMode.On : StartupMode.Off;
 
     // Moves to the mode picked in the settings. Taking or leaving high priority asks for administrator approval; the startup entry
     // changes only after that is done, so a refused prompt leaves the earlier mode as it was.
@@ -20,6 +21,7 @@ internal static class StartupRegistration
         var current = Mode();
         if (mode == StartupMode.HighPriority)
         {
+            if (RelayPreview.Custom) throw new IOException("二开版请使用普通开机自启动；高优先级服务沿用原版，暂不接管");
             if (current != StartupMode.HighPriority) await StartupService.InstallAsync(Executable());
             SetEnabled(false);
             return;
@@ -43,7 +45,7 @@ internal static class StartupRegistration
         using var key = Registry.CurrentUser.OpenSubKey(RunKey);
         return key is not null && IsEnabled(key);
     }
-    internal static bool IsEnabled(RegistryKey key) => key.GetValue("BrimDeck") is string value && value.Length > 0;
+    internal static bool IsEnabled(RegistryKey key) => key.GetValue(ValueName) is string value && value.Length > 0;
     public static void SetEnabled(bool enabled)
     {
         using var key = Registry.CurrentUser.CreateSubKey(RunKey, true);
@@ -51,11 +53,11 @@ internal static class StartupRegistration
     }
     internal static void SetEnabled(RegistryKey key, bool enabled, string? executable)
     {
-        if (!enabled) { key.DeleteValue("BrimDeck", false); return; }
+        if (!enabled) { key.DeleteValue(ValueName, false); return; }
         if (executable is null) throw new IOException(Loc.T("无法确定应用位置。", "The application location could not be determined."));
         var command = '"' + executable + '"';
         if (command.Length > 260) throw new IOException(Loc.T("应用路径过长，无法注册自启动。", "The application path is too long to register for startup."));
-        key.SetValue("BrimDeck", command, RegistryValueKind.String);
+        key.SetValue(ValueName, command, RegistryValueKind.String);
     }
 
     private static string Executable()

@@ -1,6 +1,18 @@
 # 当前接续摘要
 
-更新：2026-12-27。**阶段 1–7 已完成，下一步为第 8 阶段。** 先读本页，再读 [Spec](relay-environment-spec.md)、[第七阶段验收](relay-stage7-acceptance.md)、[第八阶段计划](relay-stage8-plan.md)。历史批次只见开发记录，不按旧“未完成”项重新开工。
+更新：2026-12-27。**阶段 1–7 已完成；第八阶段交付准备与隔离验收已完成，等待安装前审阅和真实启用。** 先读本页和[第八阶段交付记录](relay-stage8-delivery.md)。历史批次只见开发记录，不按旧“未完成”项重新开工。
+
+## 第八阶段当前位置（覆盖下方阶段前描述）
+
+- 最新 CC Switch `27fd14a13`；两个原客户端已支持相邻 relay-profile.json 正式启动配置，数据根需有 .relay-data-owned 标记，失败不回退原版；双击无需预览变量。个人数据根为 %LOCALAPPDATA%/TreesRelay/CCSwitch、BrimDeck。BrimDeck discovery 显式指向 CC Switch 自定义数据根。
+- CC Switch 不注册官方 updater、后端拒绝更新，BrimDeck 手动后端不访问官方并显示个人仓库。原无profile模式保留行为。个人普通启动注册值独立，高优先级服务未接管。
+- 实际 BrimDeck 数据已移动到 D:/software/BrimDeck/brimdeck；成功私有备份 D:/Code/WorkerData/relay-backups/stage8-20261227-03（112文件、SQLite online backup/integrity、恢复逐文件相同）。Claude/Codex旧目录均WSL；快照Claude2、Codex3条，Windows current不从旧WSL推断。未切真实Key、未写个人正式数据根。
+- 交付目录 BrimDeck .artifacts/delivery-stage8/payload；最终 Portable-x64.zip / Setup.exe 同级。带完整.NET运行时，无真实设置/数据库/凭据。`.draft-stage7`为旧中间文件，不能交付，最终报告只引用正式.exe/.zip。
+- 72项环境含WSL、25项相关前端、3216项核心、30项最终profile实际管道通过；无预览变量真实原窗口、原岛自定义数据/导入/重启、隔离安装校验卸载、合成启用停用及来源过期拒绝通过。证据见 relay-stage8-verification.json 和 .artifacts/relay-stage8-*。
+- 启用前先审阅具体包/目标/回退边界；退出原两软件后运行包内 Enable-TreesRelay.ps1 -Action Activate，再双击Start-TreesRelay.vbs。脚本来源变化或已有二开数据时拒绝覆盖。当前没有执行真实Activate。
+- 停用Rollback只停止匹配路径二开进程并保留数据为disabled；若已实际切过CLI，停用前先选回原配置，不盲写旧Key/OAuth。真实官方登录仍需用户授权账户验收，不能宣称全阶段真实日常验收完成。
+- 新源码 RelayDeliveryProfile.cs / RelayMigrationReview.cs / RelayPreview.cs；CC Switch relay_delivery.rs；打包/启用 scripts/delivery，安装器installer/TreesRelay.iss。不要同时跑占用DLL的fixture再编译。
+- 下一步是安装前审阅/正式启用/用户日常验收；不重复阶段7、不重新设计UI、不把已有安装包说成已覆盖日常版。以下保留阶段7细节供参考。
 
 ## 当前位置与权限
 

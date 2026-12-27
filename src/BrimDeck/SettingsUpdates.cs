@@ -85,6 +85,15 @@ public sealed partial class SettingsWindow
     // release notes across the full width below it. The update dialog keeps a card with the actions at the bottom.
     private UpdateView CreateUpdateView(bool inline)
     {
+        if (RelayPreview.Custom)
+        {
+            var manual = new StackPanel { Margin = new Thickness(0, 8, 0, 8) };
+            manual.Children.Add(TextLine("个人二开版 · 手动更新", 13, TextPrimary, FontWeights.SemiBold));
+            manual.Children.Add(TextLine("当前版本保留定制功能，更新从个人仓库安装。", 12, TextSecondary));
+            var releases = ActionButton("打开个人仓库", () => UI.OpenUrl(Updates.GitHubUpdates.RepositoryUrl));
+            releases.HorizontalAlignment = HorizontalAlignment.Left; releases.Margin = new Thickness(0, 8, 0, 0); manual.Children.Add(releases);
+            return new(manual, () => { });
+        }
         var updates = _app.Updates;
         var title = TextLine("", inline ? 13 : 15, TextPrimary, FontWeights.SemiBold);
         AutomationProperties.SetLiveSetting(title, AutomationLiveSetting.Polite);

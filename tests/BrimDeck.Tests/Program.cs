@@ -19,6 +19,7 @@ Directory.CreateDirectory(root);
 try
 {
     await CcSwitchTests.Run(root, Check);
+    await RelayDeliveryTests.Run(root, Check);
     ClipboardSyncTests.Run(Check);
     LocalCopiesTests.Run(Check);
     await WeatherCacheTests.Run(Check);

@@ -5,6 +5,7 @@ internal static class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        if (args is ["--relay-verify-migration", var backupRoot]) { Environment.ExitCode = RelayMigrationReview.Verify(backupRoot); return; }
         // Opt-in lab mode runs without production App startup, mutex, hooks, or settings.
         if (args is ["--relay-lab", var manifest, var worker])
         {

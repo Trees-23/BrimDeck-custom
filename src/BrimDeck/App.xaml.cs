@@ -122,7 +122,7 @@ public partial class App : Application
         EventManager.RegisterClassHandler(typeof(System.Windows.Controls.ContextMenu), System.Windows.Controls.ContextMenu.OpenedEvent,
             new RoutedEventHandler((sender, _) => PanelTheme.Text((System.Windows.Controls.ContextMenu)sender, ((System.Windows.Controls.ContextMenu)sender).PlacementTarget)));
         Resources[SystemParameters.VerticalScrollBarWidthKey] = 7.0;
-        var suffix = Environment.UserName + (RelayPreview.Isolated ? ".relay." + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(DataHome.Default)))[..16] : "");
+        var suffix = Environment.UserName + RelayPreview.InstanceSuffix;
         var eventName = "Local\\BrimDeck.Settings." + suffix;
         // Started by the startup service (开机自启动 › 高优先级), which also starts BrimDeck in sessions where it may run already.
         bool autostart = e.Args.Contains(BrimDeck.Startup.StartupKeys.AutostartSwitch);
@@ -146,7 +146,7 @@ public partial class App : Application
             try { using var existing = EventWaitHandle.OpenExisting(eventName); existing.Set(); } catch (WaitHandleCannotBeOpenedException) { }
             Shutdown(); return;
         }
-        SetCurrentProcessExplicitAppUserModelID("BrimDeck.Desktop");
+        SetCurrentProcessExplicitAppUserModelID(RelayPreview.Custom ? "Trees.BrImDeck.Relay" : "BrimDeck.Desktop");
         ProcessSpeed.UseAboveNormalPriority();
         // Where the data is (About › 数据存储). A data folder that cannot be reached is asked about before anything is read, so
         // that no empty data is started somewhere else.
@@ -191,7 +191,7 @@ public partial class App : Application
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException) { }
         ProcessSpeed.UseFullSpeed(Settings.FullSpeed);
         Prices = new Pricing(folder);
-        Updates = new AppUpdates(BrimDeck.Updates.GitHubUpdates.Create(DataHome.Folder(DataPart.Updates)), folder);
+        Updates = new AppUpdates(RelayPreview.Custom ? new ManualRelayUpdates(BrimDeck.Updates.GitHubUpdates.BuildVersion) : BrimDeck.Updates.GitHubUpdates.Create(DataHome.Folder(DataPart.Updates)), folder);
         MiMo = new MiMoAccount(folder);
         DoubaoQuota = new DoubaoQuotaAccount(folder);
         Lyrics = new LyricsService(appleLyricsFile: Path.Combine(folder, "apple-music-lyrics.json"), kugouLyricFolder: LyricsService.KugouLyricFolder);
