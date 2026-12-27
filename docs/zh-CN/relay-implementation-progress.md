@@ -69,3 +69,30 @@
 
 
 第二批最终保存：CC Switch 个人功能分支提交 `ece1f6b2b` 已推送 `origin/feature/relay-environments`。去敏证据位于 `cc-switch/src-tauri/target/environment-provider-verification.json`，包含源码摘要、各批测试数量及重叠说明、EXE 摘要和未完成项。另运行原写入引擎 4 项、恢复事务 18 项回归均通过。浏览器测试和临时本地服务已关闭；添加表单/折叠侧栏的额外浏览器流程未完成（合成浏览器取消按钮定位超时），不宣称该流程已验收；添加/编辑锁定已由前端单元测试与编辑窗口浏览器检查覆盖。
+
+
+## 第三批：文件登录的官方额度与缓存环境边界（进行中）
+
+- 新增按目标环境读取的官方额度服务 `services/subscription/environment.rs` 与 `get_environment_subscription_quota` 命令。Claude 只读目标 `.credentials.json`；Codex 只读目标 `auth.json`，尊重 `cli_auth_credentials_store`。file 或默认文件模式已接；keyring / auto / ephemeral / 未识别模式明确拒绝，不借 Windows 钥匙串代替 WSL 登录。
+- 文件检查沿用环境路径归属校验及写锁，不触发 pending 恢复；目录/登录文件读写在后台线程，HTTP 期间释放锁。使用原官方查询和周期解析函数，保留五小时/每周等原始 tiers；不启动 CLI、不刷新登录、不改 Key。
+- 请求结束再次核对凭证指纹；中途换号时返回确定性失败，清除 keep-last-good，不能把旧账号额度显示为新账号额度。指纹只在内存比较，不写磁盘或日志。
+- Codex 调用只读请求函数，不经过会更新原全局路由额度保护的旧包装器。新端点不填充旧全局用量缓存、不发送缺少环境身份的旧通知。
+- 已接原官方订阅 hook 和官方订阅脚本显示路径；环境、工具与供应商仍明确绑定。托管账号卡片继续受限；Claude 默认套餐名尚未接环境读取。
+- 修复旧 `usage-cache-updated` 的环境污染：预览中拒绝将无环境标识的 Claude/Codex 旧事件写入当前环境缓存；同时额度 queryFn 捕获发起时环境，避免重试/切换查看时改变请求归属。正常旧版入口仍保留原参数和行为。
+
+本轮未访问用户真实官方登录发起网络查询；测试用合成凭证、受控返回与专用 WSL 临时目录。测试与完整构建结束后补最终数量和提交号。
+
+后台审计结果（未宣称已解决）：`lib.rs` 启动会运行旧 pending 恢复、Claude 墓碑清理、Codex 历史迁移、默认登录恢复、`mode::controller::startup` 及官方模型/账号后台同步；云同步导入后 `commands/sync_support.rs::run_post_import_sync` 会调用全局 live 同步。这些入口仍需贯穿环境上下文，单靠前端缓存修复不能开启日常预览。继续保留受控预览默认关闭，不启动新原生 EXE 验收真实环境。
+
+
+第三批已通过前端相关回归 124 项（环境 API/请求固定 12、缓存桥 5、订阅底部 49、实时额度 17、Antigravity 账号 41），TypeScript 检查及 Vite 构建通过。最终 Rust 测试包含查询中途换号、未知凭据存储清旧值、缺少登录不回落、原周期转换和真实 WSL 合成凭据隔离；执行结果待补。本轮出现并修正了测试 async 闭包的所有权编译错误；修正后重新编译，不沿用修正前结果。
+
+## 第三批完成记录（2026-12-27）
+
+- 原生环境筛选测试 53 项通过，包含真实 WSL 临时凭证目录用例；订阅模块回归 30 项通过。订阅命令另有 1 项 WSL 专用测试在该次回归中忽略，该项已在环境筛选命令中启用并通过。
+- 前端环境 API、缓存桥、官方订阅与 Antigravity 回归共 124 项通过；TypeScript 检查与 Vite renderer 构建通过。
+- `scripts/Build-WindowsLocal.ps1` 完成完整 Windows Release EXE 构建。产物为 `src-tauri/target/release/cc-switch.exe`，59,055,616 字节，PE 签名有效。去敏源码和产物摘要位于 `cc-switch/src-tauri/target/environment-quota-verification.json`。
+- 没有启动或安装新 EXE，没有访问真实官方额度接口，没有改动真实 Key。没有重打 MSI。
+- 当前批次已验证文件型官方登录的额度查询与缓存边界。托管 OAuth、Codex 非文件凭证库、后台/托盘与启动迁移、原终端及模式入口、BrimDeck 正式导入和岛内联动仍未完成。预览开关继续默认关闭，当前构建不是可替换日常安装的完整交付版。
+
+下一批按上方未完成边界继续贯穿认证和启动/后台路径，再做隔离原生 GUI 验收；随后实现 BrimDeck 的显式导入与联动。当前完整工作树已推送到各自个人仓库的 `feature/relay-environments` 分支。
