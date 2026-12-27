@@ -1,3 +1,13 @@
+if (args is ["--cc-switch-native", var acceptanceRoot, var evidence])
+{
+    await CcSwitchNativeAcceptance.Run(acceptanceRoot, evidence);
+    return;
+}
+if (args is ["--cc-switch-render-fixture", var fixtureRoot])
+{
+    await CcSwitchRenderFixture.Run(fixtureRoot);
+    return;
+}
 var passed = 0;
 void Check(string name, bool condition)
 {
@@ -8,6 +18,7 @@ var root = Path.Combine(Path.GetTempPath(), "BrimDeck-Tests-" + Guid.NewGuid().T
 Directory.CreateDirectory(root);
 try
 {
+    await CcSwitchTests.Run(root, Check);
     ClipboardSyncTests.Run(Check);
     LocalCopiesTests.Run(Check);
     await WeatherCacheTests.Run(Check);

@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
@@ -37,7 +37,7 @@ public partial class MainWindow
         bool cover = media && !PausedHides(PausedMusicHide.Cover), hideText = PausedHides(PausedMusicHide.Text);
         bool equalizer = CompactEqualizerShown;
         string text = media && !hideText ? CompactMusicLine(_mediaTrack!) : "";
-        var apps = Settings.ShowsSummary(EffectiveStyle) ? Settings.EnabledApps : [];
+        var apps = Settings.ShowsSummary(EffectiveStyle) ? QuotaApps : [];
         var clock = Settings.ShowsClock(EffectiveStyle) ? new ClockFace(Settings.ClockStyle, Settings.Clock24Hour, Settings.ClockSeconds, ClockFace.Palette(Settings, CoverColor, Look), DateTime.Now, scale, Look, ClockDate.Of(Settings)) { Dpi = dpi } : null;
         var transfer = TransferBadge(scale);
         var devices = CompactDevices(scale);

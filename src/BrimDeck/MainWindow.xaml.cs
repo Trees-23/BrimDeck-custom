@@ -237,7 +237,7 @@ public partial class MainWindow : Window
             _app.Step(Boot);
             _trackPointer = true; UpdatePointerTracking();
             SubscribeNotices();
-            ScheduleClock(); _clock.Start(); StartMusic();
+            ScheduleClock(); _clock.Start(); if (!RelayPreview.Isolated) StartMusic();
             if (_lead is null)
             {
                 _app.AssignDisplays();
@@ -1303,6 +1303,7 @@ public partial class MainWindow : Window
         bool fromIndicator = _laidOutIndicator && !expanded && !line;
         _laidOutIndicator = indicator;
         double wantedHeight = DeckPages.Size(Settings, CurrentPage).Height;
+        if (_app.CcSwitch is not null && CurrentPage == DeckPage.Usage) wantedHeight = Math.Max(280, wantedHeight);
         var panel = PanelFor(wantedHeight);
         double panelTop = panel.Top, headerExtra = panel.HeaderExtra;
         double pageHeight = PageHeight(wantedHeight, panel);
@@ -1835,6 +1836,7 @@ public partial class MainWindow : Window
     // Only the main panel reads; every panel shows the result. The history goes back as far as any panel's model details need.
     public async Task RefreshAsync(bool queueIfBusy = true, bool backgroundCompletion = false)
     {
+        if (_app.CcSwitch is { } bridge) { if (!RelayPreview.Isolated) RefreshPrices(); await bridge.RefreshAsync(forceQuota: true, ct: _app.Lifetime.Token); FirstReadEnded(); return; }
         if (_lead is { } lead) { await lead.RefreshAsync(queueIfBusy, backgroundCompletion); return; }
         // Timer requests reuse the current read. Changed settings or a wider
         // date range still require one follow-up, and automatic requests must not clear it.

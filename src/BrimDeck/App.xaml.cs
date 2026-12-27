@@ -122,7 +122,7 @@ public partial class App : Application
         EventManager.RegisterClassHandler(typeof(System.Windows.Controls.ContextMenu), System.Windows.Controls.ContextMenu.OpenedEvent,
             new RoutedEventHandler((sender, _) => PanelTheme.Text((System.Windows.Controls.ContextMenu)sender, ((System.Windows.Controls.ContextMenu)sender).PlacementTarget)));
         Resources[SystemParameters.VerticalScrollBarWidthKey] = 7.0;
-        var suffix = Environment.UserName;
+        var suffix = Environment.UserName + (RelayPreview.Isolated ? ".relay." + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(DataHome.Default)))[..16] : "");
         var eventName = "Local\\BrimDeck.Settings." + suffix;
         // Started by the startup service (开机自启动 › 高优先级), which also starts BrimDeck in sessions where it may run already.
         bool autostart = e.Args.Contains(BrimDeck.Startup.StartupKeys.AutostartSwitch);
@@ -186,7 +186,7 @@ public partial class App : Application
         try
         {
             // When moving from the old EXE to an installed copy, the startup entry or the service's path follows to the new place.
-            Settings.StartupMode = StartupRegistration.Refresh();
+            if (!RelayPreview.Isolated) Settings.StartupMode = StartupRegistration.Refresh();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException) { }
         ProcessSpeed.UseFullSpeed(Settings.FullSpeed);
@@ -198,7 +198,7 @@ public partial class App : Application
         // The folders are listed again for changes made while BrimDeck was closed once start-up is over.
         LocalLyrics = new LocalLyricsLibrary(Path.Combine(folder, LocalLyricsLibrary.FileName));
         Lyrics.Local = LocalLyrics;
-        LocalLyrics.Start(TimeSpan.FromSeconds(15));
+        if (!RelayPreview.Isolated) LocalLyrics.Start(TimeSpan.FromSeconds(15));
         Usage = new UsageService(new DesktopSources(MiMo, DoubaoQuota), secrets: Secrets, quotaCache: Path.Combine(folder, ClaudeQuotaCache.FileName),
             kimiQuotaCache: Path.Combine(folder, KimiQuotaCache.FileName), cursorPriceCache: Path.Combine(folder, CursorPrices.FileName));
         Notices = new NoticeCenter(this);
@@ -222,7 +222,8 @@ public partial class App : Application
         Shelf.Apply(Settings);
         _clipboardNotices = new ClipboardNotices(this);
         Shelf.CopyCaptured += _clipboardNotices.Observe;
-        ClipboardSync = new ClipboardSyncService(this, folder); ClipboardSync.Apply();
+        ClipboardSync = new ClipboardSyncService(this, folder); if (!RelayPreview.Isolated) ClipboardSync.Apply();
+        InitializeCcSwitch(folder);
         // The row's motion follows the memory mode from the first row built (ApplyMemoryMode applies the rest of the mode later).
         RowFrames.Use(MemoryPlan);
         Deck = new MainWindow(this); MainWindow = Deck;
@@ -231,6 +232,8 @@ public partial class App : Application
         // From here each step is on its own (Step): the app keeps running after an error at the start, and one step failing
         // used to skip every later one, which left a panel with no tray icon, no saving and no answer to a second start.
         Step(Deck.Show);
+        StartCcSwitch();
+        if (RelayPreview.Isolated) return;
         Step(Notices.ApplySettings);
         Step(Agents.ApplyDesktopSettings);
         // The planner's reminders are notices: given once the notices take them in.

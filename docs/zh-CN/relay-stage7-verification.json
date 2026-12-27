@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-27",
+  "stage": 7,
+  "status": "complete-with-documented-scope",
+  "ccSwitchCommit": "6428c0124be6fa540c8c5c453c6efc7ee4832e24",
+  "repositories": {
+    "officialPushDisabled": true,
+    "originOnly": true
+  },
+  "validation": {
+    "pipeAcl": {
+      "currentUserOnly": true,
+      "explicitUserSid": true,
+      "protectedDacl": true,
+      "remoteClientsRejectedByServer": true
+    },
+    "nativeBridge": {
+      "stage": 7,
+      "nativePipe": true,
+      "syntheticOnly": true,
+      "checks": [
+        "Rust pipe accepts C# local client and all four scoped targets",
+        "only synthetic provider fixture is present",
+        "native history directories are bound to the four isolated environment targets",
+        "catalog exports no synthetic credentials or provider settings",
+        "windows/claude use publishes matching pointer",
+        "windows/claude use leaves other three pointers unchanged",
+        "windows/claude stale revision refuses",
+        "windows/claude unavailable quota stays unavailable with exact reference",
+        "windows/codex use publishes matching pointer",
+        "windows/codex use leaves other three pointers unchanged",
+        "windows/codex stale revision refuses",
+        "windows/codex unavailable quota stays unavailable with exact reference",
+        "wsl/claude use publishes matching pointer",
+        "wsl/claude use leaves other three pointers unchanged",
+        "wsl/claude stale revision refuses",
+        "wsl/claude unavailable quota stays unavailable with exact reference",
+        "wsl/codex use publishes matching pointer",
+        "wsl/codex use leaves other three pointers unchanged",
+        "wsl/codex stale revision refuses",
+        "wsl/codex unavailable quota stays unavailable with exact reference",
+        "same mutation request ID replays identical result without reexecuting stale revision",
+        "same request ID with different payload refuses",
+        "unknown protocol fields refuse",
+        "native catalog alone never populates display list",
+        "native imported provider name comes directly from CC Switch",
+        "native multiple keys stay in one explicitly imported group",
+        "native selecting displayed Key leaves actual current pointer unchanged",
+        "native session uses selected key and refreshes catalog",
+        "native remove retains CC Switch provider",
+        "native display bindings survive restart"
+      ],
+      "count": 30
+    },
+    "environment": {
+      "passed": 70,
+      "actualWsl": true
+    },
+    "bridgeFocused": {
+      "controlledHttp": true,
+      "overlapsEnvironment": true,
+      "passed": 4
+    },
+    "frontend": {
+      "files": 4,
+      "passed": 48
+    },
+    "controlledRender": {
+      "checks": [
+        "5 小时",
+        "每周",
+        "23% 已用",
+        "41% 已用",
+        "Pro",
+        "3K",
+        "8.9K",
+        "今日   $0.42   21,300 Token   18 次",
+        "7日   $3.27   189,000 Token   146 次",
+        "30日   $12.61   780,000 Token   604 次"
+      ],
+      "originalWpf": true,
+      "realOfficialHttp": false
+    },
+    "brimDeckCore": {
+      "passed": 3206
+    },
+    "nativeUi": {
+      "count": 13,
+      "checks": [
+        "CC Switch 原编辑页改名后原岛自动跟随",
+        "切换 Windows 视图不带入 WSL 显示绑定",
+        "原岛主动导入仅添加 Windows Codex 指定项",
+        "Windows Codex 使用后岛内保留当前环境和原名称",
+        "受控上游余额通过原服务桥接至原岛且没有切换环境",
+        "原岛重启后保留显示引用与所选环境",
+        "CC Switch 离线保留旧额度并标明状态",
+        "CC Switch 重启换管道后原岛自动重新连接",
+        "原岛移除 Windows 显示只移除该引用",
+        "原生配置删除后旧引用明确不可用且不自动选其他 Key",
+        "恢复同一合成记录后显示引用与原名称重新对应",
+        "最终产物互通后恢复 WSL 绑定和名称",
+        "最终核心并发与限频修复后原岛实际桥接在线"
+      ]
+    }
+  },
+  "builds": {
+    "brimDeck": {
+      "directory": "src/BrimDeck/bin/Release/net10.0-windows10.0.22621.0",
+      "files": [
+        {
+          "name": "BrimDeck.exe",
+          "bytes": 218112,
+          "sha256": "8797c57c3110c907427d87eeb0fcf46163e5231035e296651a19190e9fd4fba1"
+        },
+        {
+          "name": "BrimDeck.dll",
+          "bytes": 15263232,
+          "sha256": "d35176fb4ea21292d68ffaf5b4d36213820cdecd7f4b1504225e7f8e5a12abdb"
+        },
+        {
+          "name": "BrimDeck.Core.dll",
+          "bytes": 6028800,
+          "sha256": "6cc5a4595d1f66dec14517813b8b25a53237ee8ab712ee2df708a1724d2ed3b2"
+        }
+      ],
+      "requiresWholeDirectory": true
+    },
+    "ccSwitch": {
+      "embeddedRenderer": true,
+      "sha256": "a9ec3c9080c46c56636423319df631fa09118511b8d9a9c11c550ed125817a07",
+      "path": "src-tauri/target/release/cc-switch.exe",
+      "bytes": 63788032
+    }
+  },
+  "boundaries": {
+    "dailyInstallationReplaced": false,
+    "realOfficialHttpTested": false,
+    "installerPackaged": false,
+    "support": "Claude/Codex direct, Windows/WSL",
+    "realKeysSwitched": false,
+    "next": "stage 8 migration and daily delivery",
+    "officialHistory": "selected environment local CLI logs, not account-separated billing",
+    "realConfigurationMigrated": false
+  }
+}

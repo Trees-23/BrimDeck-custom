@@ -2256,7 +2256,7 @@ public partial class MainWindow
         bool showCover = Settings.MusicCompactCover && !PausedHides(PausedMusicHide.Cover), hideText = PausedHides(PausedMusicHide.Text);
         bool equalizer = CompactEqualizerShown;
         string text = media && !hideText ? CompactMusicLine(_mediaTrack!) : "";
-        var apps = Settings.ShowsSummary(EffectiveStyle) ? Settings.EnabledApps : [];
+        var apps = Settings.ShowsSummary(EffectiveStyle) ? QuotaApps : [];
         var previousClock = _compactClock;
         var previousTransfer = _compactTransfer;
         var previousDevices = _compactDevices;
@@ -2615,7 +2615,7 @@ public partial class MainWindow
     // tooltip, and the application's letter inside when the setting asks for it, so the rings are told apart by more than their color.
     private (IReadOnlyList<double?> Shares, string Color, string Tip, string Letter, bool Stale)[] QuotaRings(IReadOnlyList<AppEntry> apps) => apps.Select(entry =>
     {
-        var snapshot = DashboardUsage.Quota(entry, Snapshots);
+        var snapshot = QuotaSnapshot(entry);
         var ring = QuotaRing.For(snapshot, entry, Settings.QuotaRingStyle, Settings.QuotaRingRemaining);
         // The display name (AppEntry.Name: the name the user gave the application, else the source's own), so a renamed application's letter follows.
         // A reading of the previous run (UsageLastSeen) shows dimmed, and its tip says when it was read.
@@ -2625,14 +2625,14 @@ public partial class MainWindow
 
     private string _compactResetState = "";
     private string CompactResetSignature(IReadOnlyList<AppEntry> apps, DateTimeOffset now)
-        => string.Join('\n', apps.SelectMany(entry => QuotaRing.DetailMetrics(DashboardUsage.Quota(entry, Snapshots), entry, Settings.QuotaRingStyle))
+        => string.Join('\n', apps.SelectMany(entry => QuotaRing.DetailMetrics(QuotaSnapshot(entry), entry, Settings.QuotaRingStyle))
             .Select(metric => QuotaRing.CompactReset(metric.ResetAt, now)));
 
     private bool CompactResetsChanged()
     {
         if (!Settings.ShowsSummary(EffectiveStyle) || !Settings.ShowsQuotaDetails || !Settings.QuotaRingResets || EffectiveStyle == CompactStyle.Line)
             return false;
-        string state = CompactResetSignature(Settings.EnabledApps, DateTimeOffset.Now);
+        string state = CompactResetSignature(QuotaApps, DateTimeOffset.Now);
         if (state == _compactResetState) return false;
         _compactResetState = state;
         return true;
@@ -2645,7 +2645,7 @@ public partial class MainWindow
         if (showReset) _compactResetState = CompactResetSignature(apps, now);
         return apps.Select(entry =>
         {
-            var snapshot = DashboardUsage.Quota(entry, Snapshots);
+            var snapshot = QuotaSnapshot(entry);
             var ring = QuotaRing.For(snapshot, entry, Settings.QuotaRingStyle, Settings.QuotaRingRemaining);
             bool stale = snapshot.LastSeenAt is not null;
             string tip = entry.Name + " · " + ring.Detail + (snapshot.LastSeenAt is { } seen ? " · " + UsageLastSeen.Label(seen, now) : "");

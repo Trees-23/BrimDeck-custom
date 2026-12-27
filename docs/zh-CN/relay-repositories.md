@@ -24,7 +24,7 @@ Windows GitHub CLI 已登录用户 `Trees-23`（KenDeMu_ovo），通过用户现
 - `upstream` 的 push URL 为 `DISABLED-OFFICIAL-PUSH`；不向官方创建提交或 PR。
 - GitHub Actions 在新仓库初建时关闭，避免官方发布和定时工作流在个人仓库自动执行。后续需要自己的构建流程时再启用并调整。
 - 首次备份包含源码历史、许可证、Spec、验证脚本和隔离原型。构建缓存、安装工具、实验配置、真实凭证和本机额度响应不加入提交；不推送官方全部标签或其他无关分支。
-- 完整 CC Switch 桌面版尚未构建成功。当前推送原型不是生产安装包或功能完成声明。
+- 更新至 2026-12-27：完整 CC Switch 发布 EXE 与 BrimDeck Release 目录已经构建并通过第七阶段隔离联动；尚未安装替换日常版、未进行最终真实迁移。构建和验收以[第七阶段验收](relay-stage7-acceptance.md)为准，早期原型记录不代表当前状态。
 
 ## C++ 构建环境
 

@@ -13,6 +13,7 @@ public partial class MainWindow
 {
     internal void ShowModelDetails(bool details)
     {
+        if (_app.CcSwitch is not null) return;
         if (!IsUsagePage && Settings.UsagePage) SelectPage(DeckPage.Usage, remember: false);
         bool wanted = details && Settings.UsagePage;
         if (wanted != _details) _usageHandover = wanted ? Handover.Forward : Handover.Back;
@@ -90,7 +91,7 @@ public partial class MainWindow
     private ColumnFit? FitColumns()
     {
         if (_details || !Settings.UsagePage) return null;
-        var columns = DashboardUsage.Columns(Settings, Snapshots);
+        var columns = _app.CcSwitch is { } bridge ? CcSwitchPresentation.Columns(bridge) : DashboardUsage.Columns(Settings, Snapshots);
         if (columns.Count == 0) return null;
         double width = ContentCanvas.Width, height = ContentCanvas.Height;
         int pageSize = Math.Max(1, (int)((width - 40) / AppPresets.MinimumColumnWidth));
@@ -98,11 +99,11 @@ public partial class MainWindow
         double columnWidth = (width - EdgeInset * 2) / count;
         var views = columns.Select(x => Quotas(x.Entry, x.Quota)).ToList();
         double top = ColumnsTop(height);
-        var (layout, inline, wide) = Fit(count, views.Max(view => view.Slots), columnWidth, height, top);
+        var (layout, inline, wide) = Fit(count, views.Max(view => view.Slots), columnWidth, height - (_app.CcSwitch is null ? 0 : 75), top, keepFooter: _app.CcSwitch is not null);
         return new ColumnFit(columns, layout, inline, wide, count, pageSize, columnWidth, views, top);
     }
 
-    private static (Layout Layout, bool Inline, bool Wide) Fit(int count, int slots, double columnWidth, double panelHeight, double top)
+    private static (Layout Layout, bool Inline, bool Wide) Fit(int count, int slots, double columnWidth, double panelHeight, double top, bool keepFooter = false)
     {
         bool wide = count == 1 && columnWidth >= 480 && slots <= 2;
         // Width limits the tier first; extra height only enlarges columns that are wide enough for it.
@@ -115,7 +116,7 @@ public partial class MainWindow
             bool inline = columnWidth >= (tier == Tier.Grand ? 440 : tier == Tier.Roomy ? 400 : tier == Tier.Default ? 340 : 300) && count <= 2;
             double available = panelHeight - top - layout.Bottom - ColumnTopInset;
             // Narrow columns pick a small tier for their width alone; they keep the totals whenever the height still has room.
-            var candidates = panelHeight < 200 ? [layout with { Footer = false }]
+            var candidates = panelHeight < 200 && !keepFooter ? [layout with { Footer = false }]
                 : layout.Footer ? new[] { layout } : [layout with { Footer = true, FootTop = 4, FootBottom = 3 },
                     // Where only that is short, a smaller title keeps the totals.
                     layout with { Footer = true, FootTop = 4, FootBottom = 3, Name = Math.Min(layout.Name, 14), Head = Math.Min(layout.Head, 22) }, layout];
@@ -171,6 +172,7 @@ public partial class MainWindow
 
     private UsageBuild? CurrentBuild(ColumnFit? fit)
     {
+        if (_app.CcSwitch is not null) return null;
         if (_details && Settings.UsagePage && Settings.EnabledApps.Count > 0)
         {
             var apps = string.Join(",", _modelApps.Order());
@@ -218,6 +220,7 @@ public partial class MainWindow
     public void RenderUsage() => RenderUsage(resizingColumns: false);
     private void RenderUsage(bool resizingColumns)
     {
+        if (_ccSwitchMenuOpen) { _usageDirty = true; return; }
         if (UsageContent is null) return;
         if (IsWeatherPage) { RenderWeather(); return; }
         if (CurrentPage == DeckPage.Notices) { RenderNoticesPage(); return; }
@@ -270,6 +273,7 @@ public partial class MainWindow
 
     private void RenderUsagePage(ColumnFit? fit, bool stagger)
     {
+        if (_app.CcSwitch is not null) _details = false;
         if (_modelScroll is { IsLoaded: true }) _modelScrollOffset = _modelScroll.VerticalOffset;
         _modelScroll = null;
         ModelToolbar.Children.Clear(); UsageContent.Children.Clear();
@@ -285,6 +289,7 @@ public partial class MainWindow
         if (_details) RenderModelToolbar(statistics);
         if (fit is null && !(_details && Settings.UsagePage && Settings.EnabledApps.Count > 0))
         {
+            if (_app.CcSwitch is not null) { RenderCcSwitchEmpty(); return; }
             _usageForm = "empty";
             var empty = new StackPanel { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
             empty.Children.Add(UI.Fixed(Settings.UsagePage ? Loc.T("未选择应用", "No apps selected") : Loc.T("AI 用量已关闭", "AI usage is off"), 14, 20, Look.Secondary));
@@ -414,13 +419,20 @@ public partial class MainWindow
         // instead of pinning them under the title until a threshold is crossed.
         const bool center = true;
         var grid = new UniformGrid { Columns = count, Rows = 1 };
-        UsageContent.Children.Add(grid);
+        if (_app.CcSwitch is not null)
+        {
+            var content = new DockPanel(); var header = CcSwitchHeader(); DockPanel.SetDock(header, System.Windows.Controls.Dock.Top); content.Children.Add(header); content.Children.Add(grid); UsageContent.Children.Add(content);
+        }
+        else UsageContent.Children.Add(grid);
         int end = Math.Min(first + pageSize, columns.Count);
         void Add(int i)
         {
+            var columnLayout = layout;
+            if (_app.CcSwitch is { } bridge && !CcSwitchOfficial(columns[i].Entry.InstanceId, bridge)) columnLayout = layout with { Number = Math.Min(20, layout.Number) };
             var column = Column(columns[i].Entry, columns[i].Quota, columns[i].Usage, views[i],
-                columns[i].ShowUsage ? layout : layout with { Footer = false }, inline, wide, center,
+                columns[i].ShowUsage ? columnLayout : columnLayout with { Footer = false }, inline, wide, center,
                 i > first, columnWidth - layout.ColumnPad * 2 - (i > first ? 1 : 0));
+            if (_app.CcSwitch is not null) column = CcSwitchColumnControls(columns[i].Entry.InstanceId, column);
             if (stagger) PageFrame.Reveal(column);
             grid.Children.Add(column);
         }
@@ -429,7 +441,7 @@ public partial class MainWindow
         int next = first;
         void Continue()
         {
-            if (grid.Parent != UsageContent) return;
+            if (grid.Parent != UsageContent && grid.Parent is not DockPanel) return;
             if (!_expanded || CurrentPage != DeckPage.Usage)
             {
                 _usageBuilt = null;
@@ -589,7 +601,12 @@ public partial class MainWindow
         if (snapshot.LastSeenAt is not null) body.Opacity = UsageLastSeen.Dimmed;
         Grid.SetRow(body, 1); column.Children.Add(body);
 
-        if (layout.Footer)
+        if (layout.Footer && _app.CcSwitch is { } ccSwitch && !CcSwitchOfficial(entry.InstanceId, ccSwitch))
+        {
+            var footer = CcSwitchTotals(entry.InstanceId, ccSwitch, layout.Foot);
+            Grid.SetRow(footer, 2); column.Children.Add(footer);
+        }
+        else if (layout.Footer)
         {
             var footer = new StackPanel();
             footer.Children.Add(new Border { Height = 1, Background = UI.Brush(Look.Hairline), Margin = new Thickness(0, layout.FootTop, 0, layout.FootBottom) });
@@ -885,14 +902,22 @@ public partial class MainWindow
         tokens.HorizontalAlignment = HorizontalAlignment.Left;
         tokens.ToolTip = ProviderCatalog.UsageTip(snapshot.Id) + "\n" + (snapshot.UsageAvailable ? Loc.T($"{label} Token · {total:N0}", $"{label} tokens · {total:N0}") : snapshot.UsageNote)
             + (snapshot.LastSeenAt is not null && snapshot.UsageAvailable ? "\n" + snapshot.UsageNote : ""); Grid.SetColumn(tokens, 1); row.Children.Add(tokens);
-        FrameworkElement price = snapshot.UsageAvailable ? UI.Centered(UI.Amount(cost!), layout.Foot, Look.Primary, FontWeights.SemiBold)
+        bool priced = snapshot.UsageAvailable && (_app.CcSwitch is null || entries.Count == 0 || cost?.HasValue == true);
+        FrameworkElement price = priced ? UI.Centered(UI.Amount(cost!), layout.Foot, Look.Primary, FontWeights.SemiBold)
             : UI.CenteredSymbol("—", layout.Foot, Look.Tertiary, FontWeights.SemiBold);
         price.Margin = new Thickness(grouped ? 12 : 8, 0, 0, 0); price.ToolTip = snapshot.UsageAvailable ? UI.CostNote(cost!, _app.Prices) : snapshot.UsageNote; Grid.SetColumn(price, 2); row.Children.Add(price);
         // The "+" for unpriced records hangs in the arrow column, so the amounts of both rows still end on one vertical line.
-        if (cost is { Unpriced: > 0 })
+        if (priced && cost is { Unpriced: > 0 })
         {
             var plus = UI.Centered("+", layout.Foot, Look.Primary, FontWeights.SemiBold);
             plus.HorizontalAlignment = HorizontalAlignment.Left; plus.ToolTip = price.ToolTip; Grid.SetColumn(plus, 3); row.Children.Add(plus);
+        }
+        if (_app.CcSwitch is not null)
+        {
+            tokens.ToolTip = snapshot.Scope + "\n" + snapshot.UsageNote + "\n" + tokens.ToolTip;
+            price.ToolTip = snapshot.Scope + "\n" + snapshot.UsageNote + "\n" + price.ToolTip;
+            AutomationProperties.SetAutomationId(row, $"usage-{days}-{entry.InstanceId:N}");
+            return row;
         }
         var arrow = UI.CenteredSymbol("›", layout.Foot + 1, Look.Tertiary); arrow.HorizontalAlignment = HorizontalAlignment.Right;
         Grid.SetColumn(arrow, 3); row.Children.Add(arrow);
