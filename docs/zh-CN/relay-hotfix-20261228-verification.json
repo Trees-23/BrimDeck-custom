@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-28",
+  "status": "installed-and-verified",
+  "source": {
+    "ccSwitch": "bc30b2f7f062e6f550ef98c8a08aeba204a6385d",
+    "brimDeck": "dac7c6ee93b4440085ac8f8a19254c0d786a3fe1"
+  },
+  "validation": {
+    "nativeBridgeChecks": 30,
+    "frontendFiles": 4,
+    "environmentTests": 74,
+    "frontendTests": 47,
+    "realInstalledIsland": {
+      "realInstalledWpf": true,
+      "balanceShown": true,
+      "threeCompactTokenRows": true,
+      "noBalanceUnavailable": true,
+      "explicitCloseWorks": true,
+      "noDetachedPopup": true,
+      "pointerLeaveClosesWithIsland": true,
+      "reopeningDoesNotRestoreOldPanel": true
+    },
+    "realInstalledXindu": {
+      "realInstalledPipe": true,
+      "selectedReferenceMatched": true,
+      "balanceAvailable": true,
+      "balanceNumeric": true,
+      "periodsAvailable": true,
+      "periodCount": 3,
+      "repeatedReadingConsistent": true,
+      "noCredentialsReturned": true
+    },
+    "brimDeckCoreChecks": 3224,
+    "nativeIslandPanel": {
+      "insideActualIsland": true,
+      "noDetachedPopupWindow": true,
+      "explicitClose": true,
+      "navigationClearsPanel": true,
+      "keyChoiceClosesPanel": true
+    },
+    "installer": {
+      "finalInstalledPayloadVerified": true,
+      "tested": true,
+      "windowsUninstallRegistrationVerified": true
+    }
+  },
+  "dataPreservation": {
+    "keysSwitched": false,
+    "supplierLibrariesPreserved": true,
+    "displayBindingsPreserved": true,
+    "automaticReimport": false,
+    "credentialFilesPreserved": true,
+    "liveClientFilesUnchanged": true,
+    "privateBackup": "D:\\Code\\WorkerData\\relay-backups\\hotfix-20261228-182757"
+  },
+  "installation": {
+    "directory": "C:\\Users\\14524\\AppData\\Local\\Programs\\TreesRelay",
+    "normalRestartWithoutDebugEndpoint": true,
+    "files": [
+      {
+        "path": "CCSwitch\\cc-switch.exe",
+        "bytes": 63624704,
+        "sha256": "9bcafb35417cfbcc1de6ee96f29f1aa94295b5e9ae2665901796001c9721eba2"
+      },
+      {
+        "path": "BrimDeck\\BrimDeck.dll",
+        "bytes": 25251840,
+        "sha256": "7185f52185f659f0aad74b8d0e7416aafa0a6e0f91a0f3260515cc60c6e4dd0f"
+      },
+      {
+        "path": "BrimDeck\\BrimDeck.Core.dll",
+        "bytes": 14413824,
+        "sha256": "c8d3fd96ab8f58001b39f4ca81150ffa8b6686e9fd39c54a0675f8eb6a613474"
+      }
+    ],
+    "desktopShortcutsPreserved": true
+  },
+  "packages": [
+    {
+      "name": "TreesRelay-2026.12.28-Hotfix-Setup.exe",
+      "bytes": 115476257,
+      "sha256": "b8e1560557975508819fd87b467f6e3d49c55822f9938abff83985dadd2276bb"
+    },
+    {
+      "name": "TreesRelay-2026.12.28-Hotfix-Portable-x64.zip",
+      "bytes": 157671560,
+      "sha256": "49cf8db29315794434b73f5ec83077da793bd3eb1c359e2fc8425205cf747e06"
+    }
+  ],
+  "realResponseAmountsOrCredentialsRecorded": false
+}

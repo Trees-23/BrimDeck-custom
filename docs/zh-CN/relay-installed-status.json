@@ -26,5 +26,12 @@
   "remaining": [
     "User interaction acceptance with chosen providers",
     "Real official login/network acceptance when an official account is used"
-  ]
+  ],
+  "hotfix": {
+    "verification": "relay-hotfix-20261228-verification.json",
+    "backupDirectory": "D:\\Code\\WorkerData\\relay-backups\\hotfix-20261228-182757",
+    "installed": true,
+    "dataPreserved": true,
+    "date": "2026-12-28"
+  }
 }
