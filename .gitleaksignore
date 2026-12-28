@@ -1,0 +1,5 @@
+# Reviewed inherited upstream test/example fixtures. See docs/custom/PUBLICATION_REVIEW.md.
+8c51c00fb284fab7d5bba5caa3383002dc3a0366:tests/BrimDeck.Tests/WeTypeWxp2pTests.cs:generic-api-key:155
+8c51c00fb284fab7d5bba5caa3383002dc3a0366:tests/BrimDeck.Tests/WeTypeWxp2pTests.cs:generic-api-key:61
+8c51c00fb284fab7d5bba5caa3383002dc3a0366:tests/BrimDeck.Tests/WeTypeWxp2pTests.cs:generic-api-key:93
+e3e9b9037014ed0cd4b540b7fb0326256b6c649f:tests/BrimDeck.Tests/UsageLastSeenTests.cs:generic-api-key:7
