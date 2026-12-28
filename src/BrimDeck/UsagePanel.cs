@@ -220,7 +220,7 @@ public partial class MainWindow
     public void RenderUsage() => RenderUsage(resizingColumns: false);
     private void RenderUsage(bool resizingColumns)
     {
-        if (_ccSwitchMenuOpen) { _usageDirty = true; return; }
+        if (_ccSwitchPanel is not null && _ccSwitchPanelRendered && !resizingColumns) return;
         if (UsageContent is null) return;
         if (IsWeatherPage) { RenderWeather(); return; }
         if (CurrentPage == DeckPage.Notices) { RenderNoticesPage(); return; }
@@ -282,6 +282,8 @@ public partial class MainWindow
         ApplyPageHeader(UnfittedHeader(panelHeight));
         ClockLabel.Visibility = _details ? Visibility.Collapsed : Visibility.Visible;
         ModelToolbar.Visibility = _details ? Visibility.Visible : Visibility.Collapsed;
+
+        if (_ccSwitchPanel is not null) { RenderCcSwitchPanel(); return; }
 
         // The compact rings may keep the data current while the AI usage page itself is switched off.
         IReadOnlyList<ProviderId> statistics = Settings.UsagePage ? Settings.StatisticsProviders : [];

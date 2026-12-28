@@ -138,6 +138,7 @@ public partial class MainWindow
     private FrameworkElement PageContent(DeckPage page) => page switch { DeckPage.Music => MusicContent, DeckPage.Monitor => MonitorContent, DeckPage.Clipboard => ShelfContent, DeckPage.Weather => WeatherContent, DeckPage.Devices => DevicesContent, DeckPage.Notices => NoticesContent, DeckPage.Agenda => AgendaContent, _ => UsageContent };
     private void ShowPage(DeckPage page, bool animatePage, bool keepLeaving = false)
     {
+        if (page != DeckPage.Usage) CloseCcSwitchPanel(render: false);
         // The music page keeps what it built while another page shows (RenderMusic's key), so switching back does not build it again.
         _detailPopup?.Close(); _details = false; _page = page; _pageFollowPending = false;
         _handover.SetActive(PageContent(page));

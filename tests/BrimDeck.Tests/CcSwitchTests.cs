@@ -40,6 +40,8 @@ internal static class CcSwitchTests
     }
     internal static async Task Run(string root, Action<string, bool> check)
     {
+        foreach(var (number,text) in new (decimal,string)[]{(0,"0"),(999,"999"),(1000,"1K"),(5919151,"5.92M"),(189441618,"189.44M"),(1234567890,"1.23B"),(999999,"1M"),(-1500,"-1.5K")})
+            check("cc-switch compact token count "+number,CcSwitchPresentation.CompactCount(number)==text);
         string folder = Path.Combine(root, "cc-switch");
         var store = new CcSwitchDisplays(folder);
         var fake = new Bridge(); var session = new CcSwitchSession(fake, store);

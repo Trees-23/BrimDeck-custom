@@ -6,6 +6,15 @@ public sealed record CcSwitchPeriod(int Days, decimal? ActualCost, decimal? Tota
 
 public static class CcSwitchPresentation
 {
+    public static string CompactCount(decimal value)
+    {
+        decimal scale = Math.Abs(value);
+        string suffix = scale >= 1_000_000_000m ? "B" : scale >= 1_000_000m ? "M" : scale >= 1_000m ? "K" : "";
+        decimal divisor = suffix switch { "B" => 1_000_000_000m, "M" => 1_000_000m, "K" => 1_000m, _ => 1m };
+        decimal number = decimal.Round(value / divisor, 2, MidpointRounding.AwayFromZero);
+        if (Math.Abs(number) >= 1000 && suffix is "K" or "M") { number /= 1000; suffix = suffix == "K" ? "M" : "B"; }
+        return number.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + suffix;
+    }
     public static IReadOnlyList<DashboardColumn> Columns(CcSwitchSession session) => session.Displays.State.Groups
         .Where(group => group.Environment == session.Displays.State.Environment)
         .Select(group => session.Displays.State.Displays.Single(row => row.Id == group.SelectedDisplay))

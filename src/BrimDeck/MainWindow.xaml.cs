@@ -1233,6 +1233,7 @@ public partial class MainWindow : Window
     // keyboard: a hotkey or Escape asked for it (motion-review C4), so the move is quicker and has no give.
     public void SetExpanded(bool expanded, bool instant = false, bool keyboard = false)
     {
+        if (!expanded) CloseCcSwitchPanel(render: false);
         if (expanded && IsSuppressed || _poweringOff) return;
         if (expanded || _preview || _morphingShape || Resizing || _moveArmed) RestoreFullWindowSize();
         else EnsureCompactWindowFits();

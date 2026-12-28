@@ -9,11 +9,14 @@ namespace BrimDeck;
 public partial class MainWindow
 {
     private string? _ccSwitchUiError;
-    private bool _ccSwitchMenuOpen;
-    private void TrackCcSwitchMenu(ContextMenu menu)
+    private string? _ccSwitchPanel;
+    private Guid _ccSwitchPanelGroup;
+    private bool _ccSwitchPanelRendered;
+    private void CloseCcSwitchPanel(bool render = true)
     {
-        menu.Opened += (_, _) => _ccSwitchMenuOpen = true;
-        menu.Closed += (_, _) => { _ccSwitchMenuOpen = false; CcSwitchChanged(); };
+        if (_ccSwitchPanel is null) return;
+        _ccSwitchPanel = null; _ccSwitchPanelRendered = false; _usageBuilt = null; _usageDirty = true;
+        if (render) RenderUsage();
     }
     private IReadOnlyList<AppEntry> QuotaApps => _app.CcSwitch is { } bridge ? CcSwitchPresentation.Columns(bridge).Select(row => row.Entry).ToList() : Settings.EnabledApps;
     private ProviderSnapshot QuotaSnapshot(AppEntry entry) => _app.CcSwitch is { } bridge
@@ -23,7 +26,7 @@ public partial class MainWindow
     internal void CcSwitchChanged()
     {
         _usageBuilt = null; _usageDirty = true;
-        if (!_ccSwitchMenuOpen) { RenderUsage(); RenderCompact(); }
+        if (_ccSwitchPanel is null) { RenderUsage(); RenderCompact(); }
     }
     private void CcSwitchEdit(Action edit)
     {
@@ -61,28 +64,68 @@ public partial class MainWindow
     }
     private void OpenCcSwitchImport(Button button)
     {
+        _ccSwitchPanel = "import"; _ccSwitchPanelRendered = false; RenderUsage();
+    }
+    private void RenderCcSwitchPanel()
+    {
         var session = _app.CcSwitch!;
-        var menu = new ContextMenu { Style = (Style)FindResource("ShelfMenu"), PlacementTarget = button, Placement = PlacementMode.Bottom };
-        TrackCcSwitchMenu(menu);
-        var groupName = new TextBox { MinWidth = 180, MaxLength = 160, ToolTip = "分组名称，留空按站点分组" };
-        AutomationProperties.SetName(groupName, "分组名称（可选）");
-        menu.Items.Add(new MenuItem { Style = (Style)FindResource("ShelfMenuItem"), Header = groupName, StaysOpenOnClick = true });
-        menu.Items.Add(new Separator());
-        if (!session.Online) menu.Items.Add(new MenuItem { Style = (Style)FindResource("ShelfMenuItem"), Header = "请打开 CC Switch", IsEnabled = false });
-        else foreach (var target in session.Catalog!.Targets.Where(target => target.Available && target.Environment == session.Displays.State.Environment))
+        _usageForm = "cc-switch-panel";
+        UsageContent.Margin = new Thickness(12, 0, 12, 12);
+        var panel = new DockPanel { ClipToBounds = true };
+        var title = new DockPanel { Height = 32, Margin = new Thickness(0, 0, 0, 6) };
+        var close = ModelAction("×", "关闭供应商面板", () => CloseCcSwitchPanel());
+        DockPanel.SetDock(close, System.Windows.Controls.Dock.Right); title.Children.Add(close);
+        title.Children.Add(UI.Centered(_ccSwitchPanel == "import" ? "从 CC Switch 导入" : "选择 Key", 13, Look.Primary));
+        DockPanel.SetDock(title, System.Windows.Controls.Dock.Top); panel.Children.Add(title);
+        var rows = new StackPanel();
+        void Add(string label, string name, Action action, bool enabled = true)
         {
-            var tool = new MenuItem { Style = (Style)FindResource("ShelfMenuItem"), Header = target.Tool == "claude" ? "Claude" : "Codex" };
-            foreach (var provider in target.Providers)
-            {
-                var reference = new CcSwitchReference(target.Environment, target.EnvironmentId!, target.Tool, provider.Id);
-                var item = new MenuItem { Style = (Style)FindResource("ShelfMenuItem"), Header = provider.Name, IsCheckable = true, IsChecked = session.Displays.State.Displays.Any(row => row.Reference == reference) };
-                item.IsEnabled = !item.IsChecked; item.InputGestureText = item.IsChecked ? "✓" : "";
-                item.Click += (_, _) => CcSwitchEdit(() => { session.Import(reference, string.IsNullOrWhiteSpace(groupName.Text) ? provider.Station ?? provider.Name : groupName.Text); _ = session.RefreshAsync(ct: _app.Lifetime.Token); });
-                tool.Items.Add(item);
-            }
-            menu.Items.Add(tool);
+            var button = ModelAction(label, name, action, height: 28, toolTip: true);
+            button.HorizontalContentAlignment = HorizontalAlignment.Left; button.IsEnabled = enabled;
+            button.Margin = new Thickness(0, 1, 0, 1); rows.Children.Add(button);
         }
-        button.ContextMenu = menu; menu.IsOpen = true;
+        if (_ccSwitchPanel == "import")
+        {
+            var groupName = new TextBox { MaxLength = 160, Height = 28, Padding = new Thickness(7, 3, 7, 3),
+                Background = UI.Brush(Look.FillSelected), Foreground = UI.Brush(Look.Primary), BorderBrush = UI.Brush(Look.Hairline),
+                ToolTip = "分组名称，留空按站点分组", Margin = new Thickness(0, 0, 0, 6) };
+            AutomationProperties.SetName(groupName, "分组名称（可选）");
+            DockPanel.SetDock(groupName, System.Windows.Controls.Dock.Top); panel.Children.Add(groupName);
+            if (!session.Online) rows.Children.Add(UI.Text("请打开 CC Switch", 12, Look.Secondary));
+            else foreach (var target in session.Catalog!.Targets.Where(target => target.Available && target.Environment == session.Displays.State.Environment))
+            {
+                rows.Children.Add(UI.Text(target.Tool == "claude" ? "Claude" : "Codex", 11, Look.Secondary));
+                foreach (var provider in target.Providers)
+                {
+                    var reference = new CcSwitchReference(target.Environment, target.EnvironmentId!, target.Tool, provider.Id);
+                    bool imported = session.Displays.State.Displays.Any(row => row.Reference == reference);
+                    Add((imported ? "✓  " : "") + provider.Name, "导入 " + target.Tool + " · " + provider.Name, () => CcSwitchEdit(() =>
+                    {
+                        string name = string.IsNullOrWhiteSpace(groupName.Text) ? provider.Station ?? provider.Name : groupName.Text;
+                        CloseCcSwitchPanel(false); session.Import(reference, name); _ = session.RefreshAsync(ct: _app.Lifetime.Token);
+                    }), !imported);
+                }
+            }
+        }
+        else
+        {
+            var group = session.Displays.State.Groups.FirstOrDefault(row => row.Id == _ccSwitchPanelGroup);
+            if (group is not null)
+            {
+                foreach (var member in session.Displays.State.Displays.Where(row => row.GroupId == group.Id))
+                {
+                    string name = session.Catalog?.Provider(member.Reference)?.Name ?? "配置不可用";
+                    string label = (member.Reference.Tool == "claude" ? "Claude · " : "Codex · ") + name;
+                    Add((group.SelectedDisplay == member.Id ? "✓  " : "") + label, "显示 " + label, () => CcSwitchEdit(() =>
+                    {
+                        CloseCcSwitchPanel(false); session.Select(member.Id); _ = session.RefreshAsync(ct: _app.Lifetime.Token);
+                    }));
+                }
+                Add("移除此显示", "移除此显示", () => CcSwitchEdit(() => { CloseCcSwitchPanel(false); session.Remove(group.SelectedDisplay); }));
+            }
+        }
+        panel.Children.Add(new ScrollViewer { Content = rows, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled });
+        UsageContent.Children.Add(panel); _ccSwitchPanelRendered = true;
     }
     private FrameworkElement CcSwitchColumnControls(Guid displayId, FrameworkElement column)
     {
@@ -98,18 +141,7 @@ public partial class MainWindow
         Button? keys = null;
         keys = ModelAction(group.Name + " ▾", "选择 " + group.Name + " 的 Key", () =>
         {
-            var menu = new ContextMenu { Style = (Style)FindResource("ShelfMenu"), PlacementTarget = keys, Placement = PlacementMode.Bottom };
-            TrackCcSwitchMenu(menu);
-            foreach (var member in session.Displays.State.Displays.Where(row => row.GroupId == group.Id))
-            {
-                string name = session.Catalog?.Provider(member.Reference)?.Name ?? "配置不可用";
-                var item = new MenuItem { Style = (Style)FindResource("ShelfMenuItem"), Header = (member.Reference.Tool == "claude" ? "Claude · " : "Codex · ") + name, IsCheckable = true, IsChecked = member.Id == displayId };
-                item.Click += (_, _) => CcSwitchEdit(() => { session.Select(member.Id); _ = session.RefreshAsync(ct: _app.Lifetime.Token); }); menu.Items.Add(item);
-            }
-            menu.Items.Add(new Separator());
-            var remove = new MenuItem { Style = (Style)FindResource("ShelfMenuItem"), Header = "移除此显示" };
-            remove.Click += (_, _) => CcSwitchEdit(() => session.Remove(displayId)); menu.Items.Add(remove);
-            keys!.ContextMenu = menu; menu.IsOpen = true;
+            _ccSwitchPanel = "keys"; _ccSwitchPanelGroup = group.Id; _ccSwitchPanelRendered = false; RenderUsage();
         });
         keys.HorizontalAlignment = HorizontalAlignment.Left; actions.Children.Add(keys);
         DockPanel.SetDock(actions, System.Windows.Controls.Dock.Top); content.Children.Add(actions); content.Children.Add(column);
@@ -131,10 +163,10 @@ public partial class MainWindow
         {
             var period = CcSwitchPresentation.Period(reading, days);
             string money = period?.ActualCost is { } cost ? UsageMetric.Money(cost, reading!.Quota.Periods.Get("currency").Text()) : "—";
-            string tokens = period?.TotalTokens is { } total ? total.ToString("#,0") : "—";
-            string requests = period?.Requests is { } count ? count.ToString("#,0") : "—";
+            string tokens = period?.TotalTokens is { } total ? CcSwitchPresentation.CompactCount(total) : "—";
+            string requests = period?.Requests is { } count ? CcSwitchPresentation.CompactCount(count) : "—";
             var row = UI.Text($"{(days == 1 ? "今日" : days + "日")}   {money}   {tokens} Token   {requests} 次", font, Look.Secondary);
-            row.ToolTip = "Asia/Shanghai · 含今天的自然日\n实际费用 · Token · 请求数\n同一 Key 跨环境共用站点统计";
+            row.ToolTip = $"Asia/Shanghai · 含今天的自然日\n实际费用 · Token · 请求数\nToken：{period?.TotalTokens?.ToString("#,0") ?? "—"} · 请求：{period?.Requests?.ToString("#,0") ?? "—"}\n同一 Key 跨环境共用站点统计";
             footer.Children.Add(row);
         }
         if (reading is null || reading.Stale) footer.Opacity = UsageLastSeen.Dimmed;
