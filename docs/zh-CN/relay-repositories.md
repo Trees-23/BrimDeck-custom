@@ -1,5 +1,7 @@
 # 二开仓库交付记录
 
+2026-12-29 公开更新：用户已明确授权，两个仓库均已设为PUBLIC并验证未登录可访问，默认分支为 `feature/relay-environments`。两仓当前README明确标注非官方二开、互相链接，包含A/B截图和通用更新提示词。公开前扫描范围及上游测试样例精确排除见 `docs/custom/PUBLICATION_REVIEW.md`；下方PRIVATE描述仅为历史。本次公开源码，未将维护者私有配置或本机组合安装包作为通用发行物发布。
+
 2026-12-29 更新：个人功能分支保持推送，CC Switch新增独立魔改自启动 `588d35d29`；BrimDeck维护软件盘迁移与安全更新模板。两个仓库现场查询均为PRIVATE，默认分支 `feature/relay-environments`。仅说明源码已同步，不代表完成公开发布；通用profile/路径、全历史秘密/个人信息和许可证审计应在公开前完成。日常程序已迁至 `D:\software\TreesRelay-魔改版`，详见[部署记录](relay-d-software-migration.md)。
 
 日期：2026-12-25。

@@ -1,5 +1,15 @@
 # 当前接续摘要
 
+## 2026-12-29 两个仓库已公开（最新发布状态）
+
+用户明确授权Public，两个个人仓库 `Trees-23/BrimDeck-custom` 和 `Trees-23/cc-switch-custom` 已从PRIVATE改为PUBLIC，默认分支仍为 `feature/relay-environments`。未登录GitHub API访问已验证两个README、对比图、SETUP和通用安全更新提示词可读取。下方旧“仍PRIVATE”均为历史状态，不作为当前结论。
+
+两个首页已重写为非官方Custom魔改版，互链伙伴仓库、列出新增能力和限制；保留上游README存档与原许可证。A/B图片来自本地上游资源和原生合成数据验收，已标注来源，不含用户真实账单。通用提示词在两仓 `docs/custom/SAFE_UPDATE_PROMPT.md`，安装/独立使用说明在 `docs/custom/SETUP.md`，不要求采用维护者电脑路径。
+
+公开前用经SHA256验证的Gitleaks8.30.1扫描公开远程两个分支可达patch历史及暂存改动。BrimDeck1852、CC Switch4555个提交diff的初扫命中均在继承上游历史，逐项确认测试/示例用途；仅精确指纹记入.gitleaksignore，复扫无未审阅命中。不是全依赖安全审计或绝对无泄露保证，范围/限制见两仓 `docs/custom/PUBLICATION_REVIEW.md`。
+
+两个软件技术上可独立安装和启动，当前同父目录只是此前安装器布局，不是强制合并；用户本轮只要求解释，没有再次移动日常程序。BrimDeck原功能可单独用，新增联动导入/查询/切换依赖魔改CC Switch后台；联动profile当前仍需有效CC Switch数据根。没有宣称通用首次安装向导已经完成，没有发布用户私有profile/数据库/备份或新的二进制Release。
+
 ## 2026-12-29 软件盘迁移和自启动已完成（最新）
 
 用户已自行删除原版，明确授权完整封装迁至D盘并开启两个魔改程序自启动。已用正式安装器迁到 `D:\software\TreesRelay-魔改版`，两应用分别完整位于 `CCSwitch`、`BrimDeck`，没有散放DLL到软件盘根目录。真实数据仍在 `%LOCALAPPDATA%\TreesRelay\CCSwitch` 和 `BrimDeck`，不要重复Activate或搬实际CLI目录。桌面三个“-魔改版”入口、开始菜单、卸载登记和activation记录均改到D盘。旧C盘程序已存档至本轮私有备份，不留日常可误启动副本。
