@@ -4,6 +4,8 @@
 
 ## 第八阶段当前位置（覆盖下方阶段前描述）
 
+日常共存和以后升级入口见[维护说明与复用提示词](relay-upgrade-maintenance.md)。程序/数据虽分离，原版与二开版仍可能写同一实际 CLI 配置；日常退出原版，只运行二开组合。已启用后的版本升级不能重复首次 Activate 或用原版旧备份覆盖二开库。
+
 - 最新 CC Switch `27fd14a13`；两个原客户端已支持相邻 relay-profile.json 正式启动配置，数据根需有 .relay-data-owned 标记，失败不回退原版；双击无需预览变量。个人数据根为 %LOCALAPPDATA%/TreesRelay/CCSwitch、BrimDeck。BrimDeck discovery 显式指向 CC Switch 自定义数据根。
 - CC Switch 不注册官方 updater、后端拒绝更新，BrimDeck 手动后端不访问官方并显示个人仓库。原无profile模式保留行为。个人普通启动注册值独立，高优先级服务未接管。
 - 实际 BrimDeck 数据已移动到 D:/software/BrimDeck/brimdeck；成功私有备份 D:/Code/WorkerData/relay-backups/stage8-20261227-03（112文件、SQLite online backup/integrity、恢复逐文件相同）。Claude/Codex旧目录均WSL；快照Claude2、Codex3条，Windows current不从旧WSL推断。未切真实Key、未写个人正式数据根。
