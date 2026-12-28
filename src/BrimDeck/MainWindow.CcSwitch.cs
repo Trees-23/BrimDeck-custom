@@ -11,6 +11,7 @@ public partial class MainWindow
     private string? _ccSwitchUiError;
     private string? _ccSwitchPanel;
     private Guid _ccSwitchPanelGroup;
+    private Guid _ccSwitchRemoveDisplay;
     private bool _ccSwitchPanelRendered;
     private void CloseCcSwitchPanel(bool render = true)
     {
@@ -75,7 +76,7 @@ public partial class MainWindow
         var title = new DockPanel { Height = 32, Margin = new Thickness(0, 0, 0, 6) };
         var close = ModelAction("×", "关闭供应商面板", () => CloseCcSwitchPanel());
         DockPanel.SetDock(close, System.Windows.Controls.Dock.Right); title.Children.Add(close);
-        title.Children.Add(UI.Centered(_ccSwitchPanel == "import" ? "从 CC Switch 导入" : "选择 Key", 13, Look.Primary));
+        title.Children.Add(UI.Centered(_ccSwitchPanel switch { "import" => "从 CC Switch 导入", "remove" => "移除显示？", _ => "选择 Key" }, 13, Look.Primary));
         DockPanel.SetDock(title, System.Windows.Controls.Dock.Top); panel.Children.Add(title);
         var rows = new StackPanel();
         void Add(string label, string name, Action action, bool enabled = true)
@@ -107,6 +108,25 @@ public partial class MainWindow
                 }
             }
         }
+        else if (_ccSwitchPanel == "remove")
+        {
+            var display = session.Displays.State.Displays.FirstOrDefault(row => row.Id == _ccSwitchRemoveDisplay);
+            if (display is null) { rows.Children.Add(UI.Text("此显示已移除", 12, Look.Secondary)); }
+            else
+            {
+                string name = session.Catalog?.Provider(display.Reference)?.Name ?? "此配置";
+                var nameLine = UI.Text(name, 13, Look.Primary); nameLine.TextWrapping = TextWrapping.Wrap; rows.Children.Add(nameLine);
+                var description = UI.Text("仅从灵动岛移除，不删除 CC Switch 配置，也不切换 Key。", 12, Look.Secondary);
+                description.TextWrapping = TextWrapping.Wrap; description.Margin = new Thickness(0, 8, 0, 12); rows.Children.Add(description);
+                Add("取消", "取消移除显示", () => CloseCcSwitchPanel());
+                Add("确认移除", "确认移除显示", () => CcSwitchEdit(() =>
+                {
+                    if (session.Busy || display.Reference.Environment != session.Displays.State.Environment)
+                        throw new InvalidOperationException("环境已变化，请重新选择显示");
+                    CloseCcSwitchPanel(false); session.Remove(display.Id);
+                }), !session.Busy);
+            }
+        }
         else
         {
             var group = session.Displays.State.Groups.FirstOrDefault(row => row.Id == _ccSwitchPanelGroup);
@@ -121,7 +141,6 @@ public partial class MainWindow
                         CloseCcSwitchPanel(false); session.Select(member.Id); _ = session.RefreshAsync(ct: _app.Lifetime.Token);
                     }));
                 }
-                Add("移除此显示", "移除此显示", () => CcSwitchEdit(() => { CloseCcSwitchPanel(false); session.Remove(group.SelectedDisplay); }));
             }
         }
         panel.Children.Add(new ScrollViewer { Content = rows, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled });
@@ -138,6 +157,12 @@ public partial class MainWindow
         var use = ModelAction(active ? "使用中" : "使用", "使用 " + (session.Catalog?.Provider(display.Reference)?.Name ?? "配置"), async () => await session.UseAsync(displayId, _app.Lifetime.Token));
         use.IsEnabled = !active && !session.Busy && session.Online && session.Catalog?.Provider(display.Reference) is not null;
         DockPanel.SetDock(use, System.Windows.Controls.Dock.Right); actions.Children.Add(use);
+        var remove = ModelAction("移除", "移除当前显示", () =>
+        {
+            _ccSwitchRemoveDisplay = displayId; _ccSwitchPanel = "remove"; _ccSwitchPanelRendered = false; RenderUsage();
+        });
+        remove.IsEnabled = !session.Busy;
+        DockPanel.SetDock(remove, System.Windows.Controls.Dock.Right); actions.Children.Add(remove);
         Button? keys = null;
         keys = ModelAction(group.Name + " ▾", "选择 " + group.Name + " 的 Key", () =>
         {
