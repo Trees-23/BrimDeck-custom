@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-28",
+  "status": "installed-and-verified",
+  "source": {
+    "ccSwitch": "102014735505191fa4a5d94e9062b19b962677f5",
+    "brimDeck": "2cb73c968a0163d0df6f5de8242d03e3ef917f91"
+  },
+  "validation": {
+    "installedRemoval": {
+      "realInstalledExternalRemove": true,
+      "confirmationShown": true,
+      "cancelPreservesUserDisplays": true,
+      "noRealDisplayRemoved": true
+    },
+    "isolatedRemoval": {
+      "outsideKeyChooser": true,
+      "confirmationRequired": true,
+      "cancelPreservesDisplay": true,
+      "closeCancels": true,
+      "confirmRemovesOnlyDisplay": true,
+      "upstreamProviderRemainsImportable": true,
+      "syntheticOnly": true
+    },
+    "frontendFiles": 2,
+    "frontendTests": 22,
+    "brimDeckCoreChecks": 3224,
+    "installedCollapsedSelector": {
+      "expanded": "Windows",
+      "noEnvironmentSwitch": true,
+      "accessibleName": "Windows",
+      "collapsed": "Win"
+    }
+  },
+  "preservation": {
+    "privateBackup": "D:\\Code\\WorkerData\\relay-backups\\remove-win-20261228-192636",
+    "secretsPreserved": true,
+    "realDisplaysRemoved": false,
+    "realKeysSwitched": false,
+    "currentDisplayBindingsPreserved": true,
+    "liveClientFilesUnchanged": true,
+    "currentSupplierLibrariesPreserved": true
+  },
+  "dependencies": {
+    "xindu": "Dedicated exact-host adapter, no default provider/key or routing override",
+    "ccSwitchBackgroundRequiredForImportQuerySwitch": true,
+    "launcherStartsBothOnly": true,
+    "publicReleasePerformed": false,
+    "originalAppsNotUninstalled": true
+  },
+  "packages": [
+    {
+      "name": "TreesRelay-2026.12.28-Remove-Win-Portable-x64.zip",
+      "bytes": 157673279,
+      "sha256": "90a49050b2844d870ebde7a231106c971b7cbc7ddd889a7b47a20e6386da2eaf"
+    },
+    {
+      "name": "TreesRelay-2026.12.28-Remove-Win-Setup.exe",
+      "bytes": 115504453,
+      "sha256": "7f87b956d3ded356268c5f2c9f2e3d776a2c310528dd4529db75f0165f742f58"
+    }
+  ]
+}

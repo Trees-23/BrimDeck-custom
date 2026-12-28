@@ -33,5 +33,11 @@
     "installed": true,
     "dataPreserved": true,
     "date": "2026-12-28"
+  },
+  "displayRemovalUpdate": {
+    "verification": "relay-remove-win-verification.json",
+    "date": "2026-12-28",
+    "installed": true,
+    "backupDirectory": "D:\\Code\\WorkerData\\relay-backups\\remove-win-20261228-192636"
   }
 }
