@@ -1,0 +1,30 @@
+{
+  "installedAt": "2026-12-28T09:43:36.911254Z",
+  "authorizedByUser": true,
+  "programDirectory": "C:\\Users\\14524\\AppData\\Local\\Programs\\TreesRelay",
+  "ccSwitchData": "C:\\Users\\14524\\AppData\\Local\\TreesRelay\\CCSwitch",
+  "brimDeckData": "C:\\Users\\14524\\AppData\\Local\\TreesRelay\\BrimDeck",
+  "backupDirectory": "D:\\Code\\WorkerData\\relay-backups\\install-20261228-174159",
+  "desktopShortcuts": [
+    "CC Switch-魔改版.lnk",
+    "BrimDeck-魔改版.lnk",
+    "联动启动-魔改版.lnk"
+  ],
+  "installerSha256": "725713ede64c669cd99770cb5aba5ff03c616d8f9229df5f01d2c24bc5f6a2ef",
+  "checks": {
+    "bothProcessesRunning": true,
+    "originalInstallationsRetained": true,
+    "legacyWslCurrentPreserved": true,
+    "packageVerified": true,
+    "windowsCurrentNotInferred": true,
+    "backupFileCount": 113,
+    "islandAutoImported": false,
+    "liveClientConfigurationUnchanged": true,
+    "freshPrivateBackup": true,
+    "windowsAndWslCatalogAvailable": true
+  },
+  "remaining": [
+    "User interaction acceptance with chosen providers",
+    "Real official login/network acceptance when an official account is used"
+  ]
+}
