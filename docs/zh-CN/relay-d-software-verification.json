@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-29",
+  "status": "migrated-and-running",
+  "programRoot": "D:\\software\\TreesRelay-魔改版",
+  "applicationDirectories": [
+    "D:\\software\\TreesRelay-魔改版\\CCSwitch",
+    "D:\\software\\TreesRelay-魔改版\\BrimDeck"
+  ],
+  "dataRoot": "C:\\Users\\14524\\AppData\\Local\\TreesRelay",
+  "privateBackup": "D:\\Code\\WorkerData\\relay-backups\\relocate-20261229-000131",
+  "oldProgramArchived": true,
+  "validation": {
+    "completeAppFilesVerified": true,
+    "desktopShortcutsUpdated": true,
+    "liveClientFilesUnchanged": true,
+    "runtimeAndProfilesPreserved": true,
+    "providerDisplayAndSecretsUnchanged": true,
+    "startMenuUpdated": true,
+    "brimSettingsNormalStartupSelected": true,
+    "windowsSignInRebootTested": false,
+    "uninstallRegistrationUpdated": true,
+    "activationRecordUpdated": true,
+    "ccSettingsStartupChecked": true,
+    "normalRestartWithoutDebugEndpoint": true,
+    "ccSilentStartupChecked": true,
+    "actualWsl": true,
+    "startupApprovedNotDisabled": true,
+    "bothProcessesFromDDrive": true,
+    "environmentTestsPassed": 75,
+    "fourNativeTargetsAvailable": true
+  },
+  "startup": [
+    {
+      "name": "Trees.CCSwitch.Relay",
+      "command": "D:\\software\\TreesRelay-魔改版\\CCSwitch\\cc-switch.exe "
+    },
+    {
+      "name": "Trees.BrImDeck.Relay",
+      "command": "\"D:\\software\\TreesRelay-魔改版\\BrimDeck\\BrimDeck.exe\""
+    }
+  ],
+  "source": {
+    "ccSwitch": "588d35d295ff84962cf66f8258b961f698a8a9ba",
+    "brimDeckApplication": "8a9f53b03696a47bed0e8a9beeaa839141c59195"
+  },
+  "publicRelease": {
+    "ccSwitchVisibility": "PRIVATE",
+    "generalPurposeInstallerReady": false,
+    "visibilityChanged": false,
+    "fullHistorySecretAuditCompleted": false,
+    "brimDeckVisibility": "PRIVATE"
+  }
+}

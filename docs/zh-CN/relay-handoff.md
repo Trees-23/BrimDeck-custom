@@ -1,5 +1,15 @@
 # 当前接续摘要
 
+## 2026-12-29 软件盘迁移和自启动已完成（最新）
+
+用户已自行删除原版，明确授权完整封装迁至D盘并开启两个魔改程序自启动。已用正式安装器迁到 `D:\software\TreesRelay-魔改版`，两应用分别完整位于 `CCSwitch`、`BrimDeck`，没有散放DLL到软件盘根目录。真实数据仍在 `%LOCALAPPDATA%\TreesRelay\CCSwitch` 和 `BrimDeck`，不要重复Activate或搬实际CLI目录。桌面三个“-魔改版”入口、开始菜单、卸载登记和activation记录均改到D盘。旧C盘程序已存档至本轮私有备份，不留日常可误启动副本。
+
+CC Switch自启动补齐：`588d35d29`，独立Run值 `Trees.CCSwitch.Relay`，作用域允许set_auto_launch及launchOnStartup/silentStartup设置，设置页开机自启/静默启动均开启；BrimDeck独立 `Trees.BrImDeck.Relay`，普通开机启动“开”已从实际设置页核对，不接管高优先级服务。75项环境测试含实际WSL通过。D盘进程、四目标管道、文件清单、桌面入口、Run路径/StartupApproved、正常无调试端点重启均检查；未真正重启Windows，不能称已完成登录启动验收。供应商/显示/凭据和六个CLI文件一致。
+
+最新安装位置与备份证据见[迁移记录](relay-d-software-migration.md)、[验证JSON](relay-d-software-verification.json)。桌面及安装目录均有“魔改版-安全更新提示词.txt”/“安全更新提示词.txt”，仓库模板[relay-safe-update-prompt.txt](relay-safe-update-prompt.txt)。以后更新目标为D盘现安装，维护当前数据、自启动和快捷方式，不能用旧路径/旧包覆盖。
+
+两个个人仓库现场确认仍PRIVATE，最新功能分支已推；本轮不直接改公开，不声称完成完整历史秘密审计。拟开源前应参数化本机部署路径/profile、审计拟公开历史与包、保留MIT/Apache-2.0和第三方声明。不要将“代码已推最新”与“通用公开发行就绪”混淆。
+
 ## 2026-12-28 列外移除确认、折叠Win已安装（最新）
 
 用户要求“移除”放到岛内列头外侧，不放Key列表；已实现岛内确认，取消/×不删除，确认只移除点击的显示引用。组内剩余项保留，最后一项后组消失；不删CC Switch、不切Key。CC Switch折叠Win/WSL，展开Windows/WSL，内部身份不变。业务提交CC Switch `102014735` / BrimDeck `2cb73c96`；新程序已替换正式安装并启动，桌面三快捷方式保留。

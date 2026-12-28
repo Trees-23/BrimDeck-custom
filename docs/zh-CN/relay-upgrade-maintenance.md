@@ -1,5 +1,7 @@
 # 二开版后续升级与复用提示词
 
+软件盘迁移后以[当前目录与自启动约定](relay-d-software-migration.md)为准：程序位于 `D:\software\TreesRelay-魔改版\CCSwitch` 和 `BrimDeck`，数据仍在 `%LOCALAPPDATA%\TreesRelay`。已提供可直接复制的[纯文本安全更新提示词](relay-safe-update-prompt.txt)，该提示词覆盖下方历史本机默认程序路径。
+
 本文件适用于 `Trees-23/BrimDeck-custom` 和 `Trees-23/cc-switch-custom`。当前仓库、分支、数据归属与交付状态先读 [接续摘要](relay-handoff.md)；当前安装与迁移边界见[第八阶段交付记录](relay-stage8-delivery.md)。
 
 ## 两套软件如何共存

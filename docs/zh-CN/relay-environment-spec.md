@@ -1,5 +1,7 @@
 # 中转站多 Key 与 Windows / WSL 独立管理 Spec
 
+2026-12-29 当前部署：用户授权迁至 `D:\software\TreesRelay-魔改版\CCSwitch` 和 `BrimDeck` 完整子目录，数据仍为 `%LOCALAPPDATA%\TreesRelay`。两个独立普通登录自启动已开启，CC Switch静默启动，桌面/开始菜单/卸载/激活路径同步更新，旧C盘程序归档；未执行Windows重启验收。参见[迁移记录](relay-d-software-migration.md)、[安全更新提示词](relay-safe-update-prompt.txt)。当前个人仓库仍私有，未执行公开发布或完整历史秘密审计。
+
 2026-12-28 后续修订：每列直接提供“移除”，从Key选择列表移出，点击后在岛内确认，取消/×不移除，确认仅删除对应显示引用。CC Switch折叠侧栏用Win，展开用Windows。后台依赖、联动入口、原版卸载及星渡专用适配边界见[运行说明](relay-remove-and-operation.md)。
 
 2026-12-28 验收修订：供应商导入和Key选择必须位于原岛内部，提供×关闭并在选择/换页/收起时清除；禁止残留独立弹出窗口。星渡Claude/Codex按精确站点内置查询 `/v1/usage`，已有和新增配置无需手写脚本，余额与日期统计共用读取。Token/请求数K/M/B缩写，悬停完整值，未知不补零。详见[验收修复](relay-hotfix-20261228.md)。
