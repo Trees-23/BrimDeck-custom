@@ -8,8 +8,8 @@ D:\Code\Worker\BrimDeck\docs\zh-CN\relay-d-software-migration.md
 以及最新 installed-status / verification 记录。以实际文件、已安装包和 Git HEAD 为准，不盲用旧聊天中的版本和路径。
 
 源码：D:\Code\Worker\cc-switch 和 D:\Code\Worker\BrimDeck。
-日常程序组合目录：D:\software\TreesRelay-魔改版。
-两个应用各自完整保存在 CCSwitch 和 BrimDeck 子文件夹，必须保留所有运行时、DLL、许可证和 relay-profile.json，不只复制 EXE。
+日常程序为两个独立安装目录：D:\software\CCSwitch-魔改版 和 D:\software\BrimDeck-魔改版。
+两个应用各自完整保存在上述独立文件夹，必须保留所有运行时、DLL、许可证和 relay-profile.json，不只复制 EXE。
 当前数据：%LOCALAPPDATA%\TreesRelay\CCSwitch 和 BrimDeck。
 实际模型客户端目录仍是 Windows/WSL 对应的 .claude / .codex，和管理软件的数据库目录不是一回事。
 

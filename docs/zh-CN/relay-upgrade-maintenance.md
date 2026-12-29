@@ -1,10 +1,12 @@
 # 二开版后续升级与复用提示词
 
-软件盘迁移后以[当前目录与自启动约定](relay-d-software-migration.md)为准：程序位于 `D:\software\TreesRelay-魔改版\CCSwitch` 和 `BrimDeck`，数据仍在 `%LOCALAPPDATA%\TreesRelay`。已提供可直接复制的[纯文本安全更新提示词](relay-safe-update-prompt.txt)，该提示词覆盖下方历史本机默认程序路径。
+软件盘迁移后以[当前目录与自启动约定](relay-d-software-migration.md)为准：程序分别位于 `D:\software\CCSwitch-魔改版` 和 `D:\software\BrimDeck-魔改版`，数据仍在 `%LOCALAPPDATA%\TreesRelay`。已提供可直接复制的[纯文本安全更新提示词](relay-safe-update-prompt.txt)，该提示词覆盖下方历史本机默认程序路径。
 
 本文件适用于 `Trees-23/BrimDeck-custom` 和 `Trees-23/cc-switch-custom`。当前仓库、分支、数据归属与交付状态先读 [接续摘要](relay-handoff.md)；当前安装与迁移边界见[第八阶段交付记录](relay-stage8-delivery.md)。
 
-## 两套软件如何共存
+旧共同程序目录已存档，两应用现分别有卸载登记。既有数据不重新Activate；旧组合安装包的Activate/Rollback不适用于独立布局。独立打包模板为 `installer/CustomStandalone.iss`，通过 `CustomApp=CCSwitch` / `BrimDeck` 选择完整发布目录。当前部署详见[拆分验证](relay-standalone-split-verification.json)。
+
+## 历史组合包的共存说明
 
 原版程序和数据保留，二开版程序默认安装到 `%LOCALAPPDATA%\Programs\TreesRelay`，数据位于 `%LOCALAPPDATA%\TreesRelay\CCSwitch` 和 `BrimDeck`。二开包包含两个应用及完整 BrimDeck 运行时，通过相邻 `relay-profile.json` 使用独立数据、应用身份及联动端点。不能把单个 EXE 从包中拿出来，当成已正确隔离的完整交付。
 

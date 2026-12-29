@@ -1,7 +1,6 @@
 {
   "installedAt": "2026-12-28T09:43:36.911254Z",
   "authorizedByUser": true,
-  "programDirectory": "D:\\software\\TreesRelay-魔改版",
   "ccSwitchData": "C:\\Users\\14524\\AppData\\Local\\TreesRelay\\CCSwitch",
   "brimDeckData": "C:\\Users\\14524\\AppData\\Local\\TreesRelay\\BrimDeck",
   "backupDirectory": "D:\\Code\\WorkerData\\relay-backups\\install-20261228-174159",
@@ -48,6 +47,23 @@
     "startupEnabledForBoth": true,
     "verification": "relay-d-software-verification.json",
     "dataLocationUnchanged": true,
-    "complete": true
+    "complete": true,
+    "historicalLayoutSupersededBy": "standaloneSplit"
+  },
+  "programDirectories": {
+    "ccSwitch": "D:\\software\\CCSwitch-魔改版",
+    "brimDeck": "D:\\software\\BrimDeck-魔改版"
+  },
+  "layout": "standalone",
+  "standaloneSplit": {
+    "date": "2026-12-29",
+    "complete": true,
+    "backupDirectory": "D:\\Code\\WorkerData\\relay-backups\\split-20261229-102758",
+    "verification": "relay-standalone-split-verification.json",
+    "dataLocationUnchanged": true,
+    "bothAutostartPathsUpdated": true,
+    "oldCombinedDirectoryArchived": true,
+    "separateUninstallEntries": true,
+    "windowsRebootTested": false
   }
 }

@@ -1,5 +1,16 @@
 # 当前接续摘要
 
+## 2026-12-29 已实际拆分两个独立安装目录（当前部署，以本条为准）
+
+用户指出此前只有解释，没有拆目录。本轮已分别制作并执行两个独立安装器，当前程序为 `D:\software\CCSwitch-魔改版` 与 `D:\software\BrimDeck-魔改版`；不再使用共同程序父目录。两个目录保留完整文件、运行时、许可证和原 `relay-profile.json`，分别有卸载登记。桌面两个应用入口及可选“联动启动”均已更新，两个独立Run项仍启用。可选联动脚本位于 `%LOCALAPPDATA%\TreesRelay`，只是同时启动两个独立程序。
+
+两个实际进程路径和响应、四目标Windows/WSL目录查询、CC Switch 5项和BrimDeck 469项完整payload文件核对通过。供应商库、岛显示绑定、凭据与六个实际CLI文件摘要均未变化，没有切Key、没有重复Activate。数据仍在 `%LOCALAPPDATA%\TreesRelay\CCSwitch` / `BrimDeck`。未重启Windows，不宣称登录启动验收完成。
+
+旧 `D:\software\TreesRelay-魔改版` 已整体移至仓库外私有备份 `D:\Code\WorkerData\relay-backups\split-20261229-102758\old-combined-installation`，旧组合卸载登记先备份后撤销，不调用旧卸载程序。activation记录使用 `layout=standalone` 与两个 `programDirectories`；旧组合包的Activate/Rollback不适用于此布局。桌面、两个安装目录和仓库中的本机安全更新提示词均已更新。新模板 `installer/CustomStandalone.iss` 可分别打包任一应用。本轮不改业务代码，不发布二进制Release。
+
+验证见[拆分记录](relay-standalone-split-verification.json)，当前路径见[安装状态](relay-installed-status.json)。下方“用户只要求解释、没有移动”和组合目录均为历史记录。
+
+
 ## 2026-12-29 两个仓库已公开（最新发布状态）
 
 用户明确授权Public，两个个人仓库 `Trees-23/BrimDeck-custom` 和 `Trees-23/cc-switch-custom` 已从PRIVATE改为PUBLIC，默认分支仍为 `feature/relay-environments`。未登录GitHub API访问已验证两个README、对比图、SETUP和通用安全更新提示词可读取。下方旧“仍PRIVATE”均为历史状态，不作为当前结论。

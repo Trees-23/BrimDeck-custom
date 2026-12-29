@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-29",
+  "scope": "Separate existing complete installations; unchanged application binaries",
+  "programDirectories": {
+    "ccSwitch": "D:\\software\\CCSwitch-魔改版",
+    "brimDeck": "D:\\software\\BrimDeck-魔改版"
+  },
+  "backupDirectory": "D:\\Code\\WorkerData\\relay-backups\\split-20261229-102758",
+  "installedUsingSeparateInstallers": true,
+  "verifiedPayloadFiles": {
+    "ccSwitch": 5,
+    "brimDeck": 469
+  },
+  "installerSha256": {
+    "ccSwitch": "b8aa1b1f3dff55631ed32bf1626cb21344ee95b5e02279341d0968cc097f6771",
+    "brimDeck": "7d335a761f50a6c9256211c6debd08af31bbd7a93c5211ceae87630d2c726e2e"
+  },
+  "processes": [
+    {
+      "name": "BrimDeck",
+      "path": "D:\\software\\BrimDeck-魔改版\\BrimDeck.exe",
+      "responding": true
+    },
+    {
+      "name": "cc-switch",
+      "path": "D:\\software\\CCSwitch-魔改版\\cc-switch.exe",
+      "responding": true
+    }
+  ],
+  "desktopShortcuts": [
+    {
+      "name": "CC Switch-魔改版.lnk",
+      "target": "D:\\software\\CCSwitch-魔改版\\cc-switch.exe"
+    },
+    {
+      "name": "BrimDeck-魔改版.lnk",
+      "target": "D:\\software\\BrimDeck-魔改版\\BrimDeck.exe"
+    },
+    {
+      "name": "联动启动-魔改版.lnk",
+      "target": "C:\\Users\\14524\\AppData\\Local\\TreesRelay\\Start-TreesRelay.vbs"
+    }
+  ],
+  "independentUninstallRegistrations": [
+    {
+      "name": "CC Switch Custom",
+      "location": "D:\\software\\CCSwitch-魔改版\\",
+      "command": "\"D:\\software\\CCSwitch-魔改版\\unins000.exe\""
+    },
+    {
+      "name": "BrimDeck Custom",
+      "location": "D:\\software\\BrimDeck-魔改版\\",
+      "command": "\"D:\\software\\BrimDeck-魔改版\\unins000.exe\""
+    }
+  ],
+  "bothAutostartCommandsUpdated": true,
+  "actualWindowsRebootTested": false,
+  "catalog": [
+    {
+      "environment": "windows",
+      "tool": "claude",
+      "available": true,
+      "providerCount": 2
+    },
+    {
+      "environment": "windows",
+      "tool": "codex",
+      "available": true,
+      "providerCount": 3
+    },
+    {
+      "environment": "wsl",
+      "tool": "claude",
+      "available": true,
+      "providerCount": 2
+    },
+    {
+      "environment": "wsl",
+      "tool": "codex",
+      "available": true,
+      "providerCount": 2
+    }
+  ],
+  "preservation": {
+    "liveClientFilesUnchanged": true,
+    "supplierLibrariesDisplayBindingsAndSecretsUnchanged": true
+  },
+  "oldCombinedProgramArchived": true,
+  "oldCombinedUninstallEntryRetired": true,
+  "activationLayout": "standalone",
+  "freshActivationNotRun": true,
+  "credentialsNotSwitched": true,
+  "publishedBinaryRelease": false
+}

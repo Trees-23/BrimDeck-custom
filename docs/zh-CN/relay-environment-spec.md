@@ -1,6 +1,6 @@
 # 中转站多 Key 与 Windows / WSL 独立管理 Spec
 
-2026-12-29 当前部署：用户授权迁至 `D:\software\TreesRelay-魔改版\CCSwitch` 和 `BrimDeck` 完整子目录，数据仍为 `%LOCALAPPDATA%\TreesRelay`。两个独立普通登录自启动已开启，CC Switch静默启动，桌面/开始菜单/卸载/激活路径同步更新，旧C盘程序归档；未执行Windows重启验收。参见[迁移记录](relay-d-software-migration.md)、[安全更新提示词](relay-safe-update-prompt.txt)。当前个人仓库仍私有，未执行公开发布或完整历史秘密审计。
+2026-12-29 当前部署：已实际分为 `D:\software\CCSwitch-魔改版` 与 `D:\software\BrimDeck-魔改版` 两个完整独立安装目录，各自卸载、自启动；旧组合目录已存档。数据仍为 `%LOCALAPPDATA%\TreesRelay` 下各自目录，供应商/显示/凭据及六个CLI文件校验不变。桌面/开始菜单/activation/更新提示词同步更新，未执行Windows重启验收。参见[拆分验证](relay-standalone-split-verification.json)、[迁移记录](relay-d-software-migration.md)、[安全更新提示词](relay-safe-update-prompt.txt)。两个个人仓库已PUBLIC，公开前审计范围和限制见 `docs/custom/PUBLICATION_REVIEW.md`。以下历史阶段的未安装、私有等描述不能当作当前状态。
 
 2026-12-28 后续修订：每列直接提供“移除”，从Key选择列表移出，点击后在岛内确认，取消/×不移除，确认仅删除对应显示引用。CC Switch折叠侧栏用Win，展开用Windows。后台依赖、联动入口、原版卸载及星渡专用适配边界见[运行说明](relay-remove-and-operation.md)。
 
